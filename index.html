@@ -18,6 +18,10 @@ nav { position: fixed; top: 0; bottom: 0; width: 270px; overflow-y: auto; paddin
 nav a { display: block; color: var(--text); text-decoration: none; padding: 1px 0 1px 10px; }
 nav a.group { font-weight: 700; padding: 10px 0 2px; }
 nav a:hover { color: var(--link); }
+.tabs { display: flex; gap: 6px; position: sticky; top: -16px; background: var(--bg); margin-top: -16px;
+        padding: 16px 0 8px; }
+nav .tabs a { flex: 1; text-align: center; padding: 4px; border: 1px solid var(--line); border-radius: 6px; }
+nav .tabs a.on { border-color: var(--link); color: var(--link); font-weight: 700; }
 main { margin-left: 270px; padding: 16px 32px; max-width: 1100px; }
 a { color: var(--link); }
 h2 { border-bottom: 1px solid var(--line); margin-top: 40px; }
@@ -44,6 +48,7 @@ footer { margin-top: 48px; color: var(--comment); font-size: 14px; }
 </head>
 <body>
 <nav>
+<div class="tabs"><a href="index.html" class=on>Cheatsheet</a><a href="patterns.html">Patterns</a></div>
 <a class="group" href="#big-o">Big O</a>
 <a class="group" href="#array">Array</a>
 <a href="#array-two-pointers-one-input">two pointers: one input, opposite ends</a>
@@ -1981,8 +1986,7 @@ footer { margin-top: 48px; color: var(--comment); font-size: 14px; }
     sleep(num / 1000.0)  <span class="c"># bigger number = longer sleep</span>
     arr.append(num)
 </code></pre></div></section>
-<footer>Content from <a href="https://github.com/jwl-7/leetcode-cheatsheet">jwl-7/leetcode-cheatsheet</a>
-(MIT License, © 2026 Jonathan Lusk), with extra comments and a few fixes.</footer>
+<footer>Content from <a href="https://github.com/jwl-7/leetcode-cheatsheet">jwl-7/leetcode-cheatsheet</a> (MIT License, © 2026 Jonathan Lusk), with extra comments and a few fixes.</footer>
 </main>
 <script>
 document.addEventListener('click', event => {

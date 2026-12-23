@@ -1,12 +1,12 @@
 # LeetCode Cheatsheet
 
-Python templates, data structures and Big-O notes on one simple page.
+Python templates, data structures and Big-O notes, plus a Patterns tab. Two simple pages.
 
 **Live:** https://nachodoria.github.io/leetcode-cheatsheet/
 
 ## Edit
 
-Snippets are in `code/`. After changing one, rebuild the page (Python 3.12+):
+Snippets are in `code/` and patterns in `patterns.json`. After a change, rebuild (Python 3.12+):
 
 ```bash
 python3 build.py
@@ -23,6 +23,10 @@ git push origin main main:gh-pages
 Content from [jwl-7/leetcode-cheatsheet](https://github.com/jwl-7/leetcode-cheatsheet),
 MIT License, © 2026 Jonathan Lusk. This version keeps only the Python code and adds
 comments and short data structure explanations.
+
+The Patterns tab is a short summary, in other words, of
+[LeetCode was HARD until I Learned these 15 Patterns](https://blog.algomaster.io/p/15-leetcode-patterns)
+by Ashish Pratap Singh.
 
 ## Fixes to the original code
 

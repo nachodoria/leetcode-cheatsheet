@@ -1,4 +1,4 @@
-"""Build index.html from code/, topics.json and bigo.html.  Run: python3 build.py"""
+"""Build index.html and patterns.html.  Run: python3 build.py"""
 import html
 import io
 import json
@@ -62,7 +62,23 @@ def highlight(code):
     return "".join(out)
 
 
-def build():
+def slug(name):
+    return "".join(c if c.isalnum() else "-" for c in name.lower())
+
+
+def write_page(filename, title, intro, nav, main, footer):
+    tabs = "".join(
+        f'<a href="{page}"{" class=on" if page == filename else ""}>{label}</a>'
+        for page, label in (("index.html", "Cheatsheet"), ("patterns.html", "Patterns"))
+    )
+    page = TEMPLATE
+    for key, value in (("title", title), ("intro", intro), ("tabs", tabs), ("footer", footer),
+                       ("nav", "\n".join(nav)), ("main", "\n".join(main))):
+        page = page.replace("{{" + key + "}}", value)
+    (ROOT / filename).write_text(page, encoding="utf-8")
+
+
+def build_cheatsheet():
     sections = json.loads((ROOT / "topics.json").read_text(encoding="utf-8"))
     nav, main = [], []
     for section in sections:
@@ -79,8 +95,50 @@ def build():
             if topic["id"] in EXPLAIN:
                 main.append(f"<p>{html.escape(EXPLAIN[topic['id']])}</p>")
             main.append(f'<div class="code"><button>copy</button><pre><code>{highlight(code)}</code></pre></div></section>')
-    page = TEMPLATE.replace("{{nav}}", "\n".join(nav)).replace("{{main}}", "\n".join(main))
-    (ROOT / "index.html").write_text(page, encoding="utf-8")
+    write_page("index.html", "LeetCode Cheatsheet", "Python templates, data structures and Big-O notes.",
+               nav, main, CHEATSHEET_CREDIT)
+
+
+def build_patterns():
+    patterns = json.loads((ROOT / "patterns.json").read_text(encoding="utf-8"))
+    topics = json.loads((ROOT / "topics.json").read_text(encoding="utf-8"))
+    titles = {t["id"]: t["title"] for s in topics for t in s["topics"]}
+    nav, main = [], []
+    for number, pattern in enumerate(patterns, 1):
+        anchor, name = slug(pattern["name"]), html.escape(pattern["name"])
+        nav.append(f'<a href="#{anchor}">{number}. {name}</a>')
+        main.append(f'<section id="{anchor}"><h2>{number}. {name}</h2>')
+        main.append(f'<p>{html.escape(pattern["use"])}</p>')
+        if "kinds" in pattern:
+            main.append(f'<p><b>Common kinds:</b> {html.escape(", ".join(pattern["kinds"]))}.</p>')
+        if "more" in pattern:
+            label, url = pattern["more"]
+            main.append(f'<p>More: <a href="{url}">{html.escape(label)}</a></p>')
+        main.append(f'<p><b>Example:</b> <code>{html.escape(pattern["example"])}</code></p>')
+        main.append("<ol>" + "".join(f"<li>{html.escape(step)}</li>" for step in pattern["how"]) + "</ol>")
+        main.append("<p><b>Practice:</b></p><ul>")
+        for num, problem, path, *label in pattern["problems"]:
+            prefix = f"{label[0]}: " if label else ""
+            main.append(f'<li>{prefix}<a href="https://leetcode.com/problems/{path}/description/">'
+                        f'{html.escape(problem)}</a> (#{num})</li>')
+        main.append("</ul>")
+        if pattern["templates"]:
+            links = ", ".join(f'<a href="index.html#{i}">{html.escape(titles[i])}</a>' for i in pattern["templates"])
+            main.append(f"<p><b>Template:</b> {links}</p>")
+        main.append("</section>")
+    write_page("patterns.html", "15 LeetCode Patterns", "Learn the pattern, then practice it.",
+               nav, main, PATTERNS_CREDIT)
+
+
+CHEATSHEET_CREDIT = (
+    'Content from <a href="https://github.com/jwl-7/leetcode-cheatsheet">jwl-7/leetcode-cheatsheet</a> '
+    "(MIT License, © 2026 Jonathan Lusk), with extra comments and a few fixes."
+)
+PATTERNS_CREDIT = (
+    'Short summary, in other words, of <a href="https://blog.algomaster.io/p/15-leetcode-patterns">'
+    "LeetCode was HARD until I Learned these 15 Patterns</a> by Ashish Pratap Singh. "
+    "Read the original for the full explanations."
+)
 
 
 TEMPLATE = """<!DOCTYPE html>
@@ -88,7 +146,7 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeetCode Cheatsheet</title>
+<title>{{title}}</title>
 <style>
 :root { color-scheme: light dark; --bg: #fff; --text: #1f2328; --box: #f6f8fa; --line: #d8dee4;
         --comment: #6a737d; --key: #cf222e; --string: #0a3069; --link: #0969da; }
@@ -103,6 +161,10 @@ nav { position: fixed; top: 0; bottom: 0; width: 270px; overflow-y: auto; paddin
 nav a { display: block; color: var(--text); text-decoration: none; padding: 1px 0 1px 10px; }
 nav a.group { font-weight: 700; padding: 10px 0 2px; }
 nav a:hover { color: var(--link); }
+.tabs { display: flex; gap: 6px; position: sticky; top: -16px; background: var(--bg); margin-top: -16px;
+        padding: 16px 0 8px; }
+nav .tabs a { flex: 1; text-align: center; padding: 4px; border: 1px solid var(--line); border-radius: 6px; }
+nav .tabs a.on { border-color: var(--link); color: var(--link); font-weight: 700; }
 main { margin-left: 270px; padding: 16px 32px; max-width: 1100px; }
 a { color: var(--link); }
 h2 { border-bottom: 1px solid var(--line); margin-top: 40px; }
@@ -129,14 +191,14 @@ footer { margin-top: 48px; color: var(--comment); font-size: 14px; }
 </head>
 <body>
 <nav>
+<div class="tabs">{{tabs}}</div>
 {{nav}}
 </nav>
 <main>
-<h1>LeetCode Cheatsheet</h1>
-<p>Python templates, data structures and Big-O notes.</p>
+<h1>{{title}}</h1>
+<p>{{intro}}</p>
 {{main}}
-<footer>Content from <a href="https://github.com/jwl-7/leetcode-cheatsheet">jwl-7/leetcode-cheatsheet</a>
-(MIT License, © 2026 Jonathan Lusk), with extra comments and a few fixes.</footer>
+<footer>{{footer}}</footer>
 </main>
 <script>
 document.addEventListener('click', event => {
@@ -153,4 +215,5 @@ document.addEventListener('click', event => {
 """
 
 if __name__ == "__main__":
-    build()
+    build_cheatsheet()
+    build_patterns()

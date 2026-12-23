@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 LeetCode Patterns</title>
+<style>
+:root { color-scheme: light dark; --bg: #fff; --text: #1f2328; --box: #f6f8fa; --line: #d8dee4;
+        --comment: #6a737d; --key: #cf222e; --string: #0a3069; --link: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --text: #e6edf3; --box: #161b22; --line: #30363d;
+          --comment: #8b949e; --key: #ff7b72; --string: #a5d6ff; --link: #58a6ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+nav { position: fixed; top: 0; bottom: 0; width: 270px; overflow-y: auto; padding: 16px;
+      border-right: 1px solid var(--line); font-size: 14px; }
+nav a { display: block; color: var(--text); text-decoration: none; padding: 1px 0 1px 10px; }
+nav a.group { font-weight: 700; padding: 10px 0 2px; }
+nav a:hover { color: var(--link); }
+.tabs { display: flex; gap: 6px; position: sticky; top: -16px; background: var(--bg); margin-top: -16px;
+        padding: 16px 0 8px; }
+nav .tabs a { flex: 1; text-align: center; padding: 4px; border: 1px solid var(--line); border-radius: 6px; }
+nav .tabs a.on { border-color: var(--link); color: var(--link); font-weight: 700; }
+main { margin-left: 270px; padding: 16px 32px; max-width: 1100px; }
+a { color: var(--link); }
+h2 { border-bottom: 1px solid var(--line); margin-top: 40px; }
+h3 { margin-bottom: 8px; font-size: 17px; }
+.code { position: relative; }
+pre { background: var(--box); border: 1px solid var(--line); border-radius: 6px; padding: 12px;
+      overflow-x: auto; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+button { position: absolute; top: 6px; right: 6px; font-size: 12px; cursor: pointer; }
+.c { color: var(--comment); font-style: italic; }
+.k { color: var(--key); }
+.s { color: var(--string); }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+th, td { border: 1px solid var(--line); padding: 4px 8px; text-align: center; }
+.green { background: #3fc86f55; } .oliveGreen { background: #a9dc7655; } .yellow { background: #ffd86655; }
+.orange { background: #ffa11655; } .red { background: #ff4d4d55; } .gray { background: var(--box); }
+svg { max-width: 640px; width: 100%; background: #fff; border-radius: 6px; }
+footer { margin-top: 48px; color: var(--comment); font-size: 14px; }
+@media (max-width: 760px) {
+  nav { position: static; width: auto; max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  main { margin-left: 0; padding: 12px; }
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="tabs"><a href="index.html">Cheatsheet</a><a href="patterns.html" class=on>Patterns</a></div>
+<a href="#prefix-sum">1. Prefix Sum</a>
+<a href="#two-pointers">2. Two Pointers</a>
+<a href="#sliding-window">3. Sliding Window</a>
+<a href="#fast---slow-pointers">4. Fast &amp; Slow Pointers</a>
+<a href="#linked-list-in-place-reversal">5. Linked List In-place Reversal</a>
+<a href="#monotonic-stack">6. Monotonic Stack</a>
+<a href="#top-k-elements">7. Top K Elements</a>
+<a href="#overlapping-intervals">8. Overlapping Intervals</a>
+<a href="#modified-binary-search">9. Modified Binary Search</a>
+<a href="#binary-tree-traversal">10. Binary Tree Traversal</a>
+<a href="#depth-first-search--dfs-">11. Depth-First Search (DFS)</a>
+<a href="#breadth-first-search--bfs-">12. Breadth-First Search (BFS)</a>
+<a href="#matrix-traversal">13. Matrix Traversal</a>
+<a href="#backtracking">14. Backtracking</a>
+<a href="#dynamic-programming">15. Dynamic Programming</a>
+</nav>
+<main>
+<h1>15 LeetCode Patterns</h1>
+<p>Learn the pattern, then practice it.</p>
+<section id="prefix-sum"><h2>1. Prefix Sum</h2>
+<p>Compute running totals once, then get the sum of any range in O(1). Use it for many range-sum questions or cumulative sums.</p>
+<p><b>Example:</b> <code>Sum of nums[1..3] in [1, 2, 3, 4, 5, 6] → 9</code></p>
+<ol><li>Build P = [1, 3, 6, 10, 15, 21], where P[i] is the total up to index i.</li><li>sum(i..j) = P[j] - P[i-1], or just P[j] when i is 0.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/range-sum-query-immutable/description/">Range Sum Query - Immutable</a> (#303)</li>
+<li><a href="https://leetcode.com/problems/contiguous-array/description/">Contiguous Array</a> (#525)</li>
+<li><a href="https://leetcode.com/problems/subarray-sum-equals-k/description/">Subarray Sum Equals K</a> (#560)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#array-prefix-sum">prefix sum</a></p>
+</section>
+<section id="two-pointers"><h2>2. Two Pointers</h2>
+<p>Move two indexes through the data instead of checking every pair. Best on sorted arrays when you need a pair that meets a condition.</p>
+<p><b>Example:</b> <code>Indexes of two numbers adding to 6 in [1, 2, 3, 4, 6] → [1, 3]</code></p>
+<ol><li>Put one pointer at each end.</li><li>Sum too small: move the left one right. Sum too big: move the right one left.</li><li>Stop when the sum equals the target.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/description/">Two Sum II - Input Array Is Sorted</a> (#167)</li>
+<li><a href="https://leetcode.com/problems/3sum/description/">3Sum</a> (#15)</li>
+<li><a href="https://leetcode.com/problems/container-with-most-water/description/">Container With Most Water</a> (#11)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#array-two-pointers-one-input">two pointers: one input, opposite ends</a>, <a href="index.html#array-two-pointers-two-inputs">two pointers: two inputs, exhaust both</a></p>
+</section>
+<section id="sliding-window"><h2>3. Sliding Window</h2>
+<p>Keep a window over neighboring items and update it as it moves, instead of recomputing it. For subarray and substring problems.</p>
+<p><b>Example:</b> <code>Largest sum of 3 items in a row in [2, 1, 5, 1, 3, 2] → 9</code></p>
+<ol><li>Add up the first k items.</li><li>Slide one step: add the new item, subtract the one that left.</li><li>Keep the best total.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/maximum-average-subarray-i/description/">Maximum Average Subarray I</a> (#643)</li>
+<li><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/description/">Longest Substring Without Repeating Characters</a> (#3)</li>
+<li><a href="https://leetcode.com/problems/minimum-window-substring/description/">Minimum Window Substring</a> (#76)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#array-sliding-window">sliding window</a>, <a href="index.html#hashmap-sliding-window">sliding window</a></p>
+</section>
+<section id="fast---slow-pointers"><h2>4. Fast &amp; Slow Pointers</h2>
+<p>Also called tortoise and hare: one pointer moves 1 step, the other 2. Finds cycles in linked lists and similar sequences.</p>
+<p><b>Example:</b> <code>Does a linked list have a cycle? → yes or no</code></p>
+<ol><li>Move slow by 1 and fast by 2.</li><li>If they meet, there is a cycle.</li><li>If fast reaches the end, there is none.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/linked-list-cycle/description/">Linked List Cycle</a> (#141)</li>
+<li><a href="https://leetcode.com/problems/happy-number/description/">Happy Number</a> (#202)</li>
+<li><a href="https://leetcode.com/problems/find-the-duplicate-number/description/">Find the Duplicate Number</a> (#287)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#linkedlist-fast-and-slow-pointer">fast and slow pointer</a></p>
+</section>
+<section id="linked-list-in-place-reversal"><h2>5. Linked List In-place Reversal</h2>
+<p>Flip the next pointers to reverse all or part of a list without extra space.</p>
+<p><b>Example:</b> <code>Reverse positions 2 to 4 of 1→2→3→4→5 → 1→4→3→2→5</code></p>
+<ol><li>Walk to the node just before the part to reverse.</li><li>Flip the pointers inside that part, then reconnect both ends.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/reverse-linked-list/description/">Reverse Linked List</a> (#206)</li>
+<li><a href="https://leetcode.com/problems/reverse-linked-list-ii/description/">Reverse Linked List II</a> (#92)</li>
+<li><a href="https://leetcode.com/problems/swap-nodes-in-pairs/description/">Swap Nodes in Pairs</a> (#24)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#linkedlist-reverse">reverse linked list</a></p>
+</section>
+<section id="monotonic-stack"><h2>6. Monotonic Stack</h2>
+<p>A stack kept in increasing or decreasing order. For finding the next greater or next smaller element.</p>
+<p><b>Example:</b> <code>Next greater element for each item of [2, 1, 2, 4, 3] → [4, 2, 4, -1, -1]</code></p>
+<ol><li>Start every answer at -1 and keep a stack of indexes still waiting.</li><li>While the current number is bigger than the one on top, pop it: the current number is its answer.</li><li>Push the current index.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/next-greater-element-i/description/">Next Greater Element I</a> (#496)</li>
+<li><a href="https://leetcode.com/problems/daily-temperatures/description/">Daily Temperatures</a> (#739)</li>
+<li><a href="https://leetcode.com/problems/largest-rectangle-in-histogram/description/">Largest Rectangle in Histogram</a> (#84)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#stack-monotonic-increasing">monotonic increasing stack</a>, <a href="index.html#stack-monotonic-decreasing">monotonic decreasing stack</a></p>
+</section>
+<section id="top-k-elements"><h2>7. Top K Elements</h2>
+<p>Use a heap (or sorting) to get the k largest or smallest items from an array or a stream.</p>
+<p><b>Example:</b> <code>2nd largest in [3, 2, 1, 5, 6, 4] → 5</code></p>
+<ol><li>Keep a min-heap of the k largest items seen.</li><li>Push each number. If the size goes over k, pop the smallest.</li><li>The top of the heap is the k-th largest.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/description/">Kth Largest Element in an Array</a> (#215)</li>
+<li><a href="https://leetcode.com/problems/top-k-frequent-elements/description/">Top K Frequent Elements</a> (#347)</li>
+<li><a href="https://leetcode.com/problems/find-k-pairs-with-smallest-sums/description/">Find K Pairs with Smallest Sums</a> (#373)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#heap-find-top-k-elements">find top k elements</a></p>
+</section>
+<section id="overlapping-intervals"><h2>8. Overlapping Intervals</h2>
+<p>Merge or compare ranges. Once sorted by start, [a, b] and [c, d] overlap when b &gt;= c.</p>
+<p><b>Example:</b> <code>Merge [[1,3], [2,6], [8,10], [15,18]] → [[1,6], [8,10], [15,18]]</code></p>
+<ol><li>Sort by start.</li><li>If an interval overlaps the last merged one, set that end to the larger of the two ends.</li><li>Otherwise add it as a new interval.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/merge-intervals/description/">Merge Intervals</a> (#56)</li>
+<li><a href="https://leetcode.com/problems/insert-interval/description/">Insert Interval</a> (#57)</li>
+<li><a href="https://leetcode.com/problems/non-overlapping-intervals/description/">Non-overlapping Intervals</a> (#435)</li>
+</ul>
+</section>
+<section id="modified-binary-search"><h2>9. Modified Binary Search</h2>
+<p>Binary search adapted to arrays that are not plainly sorted, such as a rotated sorted array.</p>
+<p><b>Example:</b> <code>Index of 0 in [4, 5, 6, 7, 0, 1, 2] → 4</code></p>
+<ol><li>At the middle, at least one half is always sorted.</li><li>If the target is within the sorted half&#x27;s range, search there. If not, search the other half.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/description/">Search in Rotated Sorted Array</a> (#33)</li>
+<li><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/description/">Find Minimum in Rotated Sorted Array</a> (#153)</li>
+<li><a href="https://leetcode.com/problems/search-a-2d-matrix-ii/description/">Search a 2D Matrix II</a> (#240)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#binarysearch-binary-search">binary search</a></p>
+</section>
+<section id="binary-tree-traversal"><h2>10. Binary Tree Traversal</h2>
+<p>Visit every node in a set order. PreOrder: root, left, right. InOrder: left, root, right. PostOrder: left, right, root.</p>
+<p><b>Example:</b> <code>InOrder of [1, null, 2, 3] → [1, 3, 2]</code></p>
+<ol><li>Use recursion, or your own stack.</li><li>Where you handle the node, compared with its children, decides the order.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li>PreOrder: <a href="https://leetcode.com/problems/binary-tree-paths/description/">Binary Tree Paths</a> (#257)</li>
+<li>InOrder: <a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/description/">Kth Smallest Element in a BST</a> (#230)</li>
+<li>PostOrder: <a href="https://leetcode.com/problems/binary-tree-maximum-path-sum/description/">Binary Tree Maximum Path Sum</a> (#124)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#tree-dfs-recursive">DFS (recursive)</a>, <a href="index.html#tree-dfs-iterative">DFS (iterative)</a></p>
+</section>
+<section id="depth-first-search--dfs-"><h2>11. Depth-First Search (DFS)</h2>
+<p>Go as deep as possible down one branch before backing up. For exploring every path in a tree or graph.</p>
+<p><b>Example:</b> <code>All root-to-leaf paths of [1, 2, 3, null, 5] → [&quot;1-&gt;2-&gt;5&quot;, &quot;1-&gt;3&quot;]</code></p>
+<ol><li>Recurse (or use a stack), carrying the path so far.</li><li>At a leaf, record the path.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/clone-graph/description/">Clone Graph</a> (#133)</li>
+<li><a href="https://leetcode.com/problems/path-sum-ii/description/">Path Sum II</a> (#113)</li>
+<li><a href="https://leetcode.com/problems/course-schedule-ii/description/">Course Schedule II</a> (#210)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#graph-dfs-recursive">DFS (recursive)</a>, <a href="index.html#graph-dfs-iterative">DFS (iterative)</a></p>
+</section>
+<section id="breadth-first-search--bfs-"><h2>12. Breadth-First Search (BFS)</h2>
+<p>Explore level by level. For shortest paths in unweighted graphs and level-order tree traversal.</p>
+<p><b>Example:</b> <code>Level order of [3, 9, 20, null, null, 15, 7] → [[3], [9, 20], [15, 7]]</code></p>
+<ol><li>Put the root in a queue.</li><li>Take out one level at a time and add its children.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/description/">Binary Tree Level Order Traversal</a> (#102)</li>
+<li><a href="https://leetcode.com/problems/rotting-oranges/description/">Rotting Oranges</a> (#994)</li>
+<li><a href="https://leetcode.com/problems/word-ladder/description/">Word Ladder</a> (#127)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#graph-bfs">BFS</a>, <a href="index.html#tree-bfs">BFS</a></p>
+</section>
+<section id="matrix-traversal"><h2>13. Matrix Traversal</h2>
+<p>Walk a 2D grid by rows, columns or diagonals, or explore it with DFS or BFS.</p>
+<p><b>Example:</b> <code>Flood fill from (1, 1) with color 2: [[1,1,1],[1,1,0],[1,0,1]] → [[2,2,2],[2,2,0],[2,0,1]]</code></p>
+<ol><li>Start at the given cell and DFS or BFS to its 4 neighbors.</li><li>Recolor every connected cell that had the starting color.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/flood-fill/description/">Flood Fill</a> (#733)</li>
+<li><a href="https://leetcode.com/problems/number-of-islands/description/">Number of Islands</a> (#200)</li>
+<li><a href="https://leetcode.com/problems/surrounded-regions/description/">Surrounded Regions</a> (#130)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#graph-dfs-iterative">DFS (iterative)</a>, <a href="index.html#graph-bfs">BFS</a>, <a href="index.html#matrix-diagonals">diagonals / anti-diagonals</a></p>
+</section>
+<section id="backtracking"><h2>14. Backtracking</h2>
+<p>Build a solution step by step and undo a step when it fails. For permutations, combinations, subsets and other constraint problems.</p>
+<p><b>Example:</b> <code>Permutations of [1, 2, 3] → [[1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], [3,2,1]]</code></p>
+<ol><li>Add an unused number to the current permutation.</li><li>Recurse. When it is full, save a copy.</li><li>Remove the number and try the next one.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/permutations/description/">Permutations</a> (#46)</li>
+<li><a href="https://leetcode.com/problems/subsets/description/">Subsets</a> (#78)</li>
+<li><a href="https://leetcode.com/problems/n-queens/description/">N-Queens</a> (#51)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#backtracking-backtracking">backtracking</a></p>
+</section>
+<section id="dynamic-programming"><h2>15. Dynamic Programming</h2>
+<p>Break a problem into overlapping subproblems and solve each once, top-down (memo) or bottom-up (table). It needs optimal substructure.</p>
+<p><b>Common kinds:</b> Fibonacci Numbers, 0/1 Knapsack, Longest Common Subsequence (LCS), Longest Increasing Subsequence (LIS), Subset Sum, Matrix Chain Multiplication.</p>
+<p>More: <a href="https://blog.algomaster.io/p/20-patterns-to-master-dynamic-programming">20 Patterns to Master Dynamic Programming</a></p>
+<p><b>Example:</b> <code>F(5) in the Fibonacci sequence 0, 1, 1, 2, 3, 5 → 5</code></p>
+<ol><li>Start with 0 and 1.</li><li>Build up with dp[i] = dp[i-1] + dp[i-2] until n.</li></ol>
+<p><b>Practice:</b></p><ul>
+<li><a href="https://leetcode.com/problems/climbing-stairs/description/">Climbing Stairs</a> (#70)</li>
+<li><a href="https://leetcode.com/problems/house-robber/description/">House Robber</a> (#198)</li>
+<li><a href="https://leetcode.com/problems/coin-change/description/">Coin Change</a> (#322)</li>
+<li><a href="https://leetcode.com/problems/longest-common-subsequence/description/">Longest Common Subsequence</a> (#1143)</li>
+<li><a href="https://leetcode.com/problems/longest-increasing-subsequence/description/">Longest Increasing Subsequence</a> (#300)</li>
+<li><a href="https://leetcode.com/problems/partition-equal-subset-sum/description/">Partition Equal Subset Sum</a> (#416)</li>
+</ul>
+<p><b>Template:</b> <a href="index.html#dp-top-down">DP top-down</a>, <a href="index.html#dp-bottom-up">DP bottom-up</a>, <a href="index.html#dp-kadane">Kadane (max-sum subarray)</a></p>
+</section>
+<footer>Short summary, in other words, of <a href="https://blog.algomaster.io/p/15-leetcode-patterns">LeetCode was HARD until I Learned these 15 Patterns</a> by Ashish Pratap Singh. Read the original for the full explanations.</footer>
+</main>
+<script>
+document.addEventListener('click', event => {
+  if (event.target.tagName !== 'BUTTON') return;
+  const button = event.target;
+  navigator.clipboard.writeText(button.nextElementSibling.textContent).then(() => {
+    button.textContent = 'copied';
+    setTimeout(() => button.textContent = 'copy', 1000);
+  });
+});
+</script>
+</body>
+</html>
