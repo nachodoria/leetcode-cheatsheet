@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeetCode Cheatsheet</title>
+<style>
+:root { color-scheme: light dark; --bg: #fff; --text: #1f2328; --box: #f6f8fa; --line: #d8dee4;
+        --comment: #6a737d; --key: #cf222e; --string: #0a3069; --link: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --text: #e6edf3; --box: #161b22; --line: #30363d;
+          --comment: #8b949e; --key: #ff7b72; --string: #a5d6ff; --link: #58a6ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+nav { position: fixed; top: 0; bottom: 0; width: 270px; overflow-y: auto; padding: 16px;
+      border-right: 1px solid var(--line); font-size: 14px; }
+nav a { display: block; color: var(--text); text-decoration: none; padding: 1px 0 1px 10px; }
+nav a.group { font-weight: 700; padding: 10px 0 2px; }
+nav a:hover { color: var(--link); }
+main { margin-left: 270px; padding: 16px 32px; max-width: 1100px; }
+a { color: var(--link); }
+h2 { border-bottom: 1px solid var(--line); margin-top: 40px; }
+h3 { margin-bottom: 8px; font-size: 17px; }
+.code { position: relative; }
+pre { background: var(--box); border: 1px solid var(--line); border-radius: 6px; padding: 12px;
+      overflow-x: auto; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+button { position: absolute; top: 6px; right: 6px; font-size: 12px; cursor: pointer; }
+.c { color: var(--comment); font-style: italic; }
+.k { color: var(--key); }
+.s { color: var(--string); }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+th, td { border: 1px solid var(--line); padding: 4px 8px; text-align: center; }
+.green { background: #3fc86f55; } .oliveGreen { background: #a9dc7655; } .yellow { background: #ffd86655; }
+.orange { background: #ffa11655; } .red { background: #ff4d4d55; } .gray { background: var(--box); }
+svg { max-width: 640px; width: 100%; background: #fff; border-radius: 6px; }
+footer { margin-top: 48px; color: var(--comment); font-size: 14px; }
+@media (max-width: 760px) {
+  nav { position: static; width: auto; max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  main { margin-left: 0; padding: 12px; }
+}
+</style>
+</head>
+<body>
+<nav>
+<a class="group" href="#big-o">Big O</a>
+<a class="group" href="#array">Array</a>
+<a href="#array-two-pointers-one-input">two pointers: one input, opposite ends</a>
+<a href="#array-two-pointers-two-inputs">two pointers: two inputs, exhaust both</a>
+<a href="#array-sliding-window">sliding window</a>
+<a href="#array-prefix-sum">prefix sum</a>
+<a href="#array-string-building">efficient string building</a>
+<a class="group" href="#hash-map">Hash Map</a>
+<a href="#hashmap-find-number-of-subarrays">find number of subarrays that fit an exact criteria</a>
+<a href="#hashmap-sliding-window">sliding window</a>
+<a class="group" href="#linked-list">Linked List</a>
+<a href="#linkedlist-fast-and-slow-pointer">fast and slow pointer</a>
+<a href="#linkedlist-reverse">reverse linked list</a>
+<a class="group" href="#stack">Stack</a>
+<a href="#stack-monotonic-increasing">monotonic increasing stack</a>
+<a href="#stack-monotonic-decreasing">monotonic decreasing stack</a>
+<a class="group" href="#binary-tree">Binary Tree</a>
+<a href="#tree-dfs-recursive">DFS (recursive)</a>
+<a href="#tree-dfs-iterative">DFS (iterative)</a>
+<a href="#tree-bfs">BFS</a>
+<a class="group" href="#graph">Graph</a>
+<a href="#graph-dfs-recursive">DFS (recursive)</a>
+<a href="#graph-dfs-iterative">DFS (iterative)</a>
+<a href="#graph-bfs">BFS</a>
+<a href="#graph-dijkstra">Dijkstra (shortest path)</a>
+<a href="#graph-bellman-ford">Bellman-Ford (shortest path)</a>
+<a href="#graph-kahn">Kahn (topological sort)</a>
+<a href="#graph-kruskal">Kruskal (mst)</a>
+<a href="#graph-prim">Prim (mst)</a>
+<a class="group" href="#heap">Heap</a>
+<a href="#heap-find-top-k-elements">find top k elements</a>
+<a class="group" href="#binary-search">Binary Search</a>
+<a href="#binarysearch-binary-search">binary search</a>
+<a href="#binarysearch-duplicate-elements-left-insertion">duplicate elements, left-most insertion point</a>
+<a href="#binarysearch-duplicate-elements-right-insertion">duplicate elements, right-most insertion point</a>
+<a href="#binarysearch-greedy-minimum">greedy (minimum)</a>
+<a href="#binarysearch-greedy-maximum">greedy (maximum)</a>
+<a class="group" href="#backtracking">Backtracking</a>
+<a href="#backtracking-backtracking">backtracking</a>
+<a class="group" href="#dynamic-programming">Dynamic Programming</a>
+<a href="#dp-top-down">DP top-down</a>
+<a href="#dp-bottom-up">DP bottom-up</a>
+<a href="#dp-kadane">Kadane (max-sum subarray)</a>
+<a class="group" href="#bit-manipulation">Bit Manipulation</a>
+<a href="#bitmanipulation-test-kth-bit">test kth-bit</a>
+<a href="#bitmanipulation-set-kth-bit">set kth bit</a>
+<a href="#bitmanipulation-clear-kth-bit">clear kth bit</a>
+<a href="#bitmanipulation-toggle-kth-bit">toggle kth bit</a>
+<a href="#bitmanipulation-get-rightmost-bit">get rightmost bit</a>
+<a href="#bitmanipulation-count-set-bits">count set bits</a>
+<a href="#bitmanipulation-multiply-power-of-two">multiply by 2^k</a>
+<a href="#bitmanipulation-divide-power-of-two">divide by 2^k</a>
+<a href="#bitmanipulation-check-power-of-two">check if number is power of 2</a>
+<a href="#bitmanipulation-swap-variables">swap two variables</a>
+<a class="group" href="#matrix">Matrix</a>
+<a href="#matrix-create-copy">create / copy</a>
+<a href="#matrix-diagonals">diagonals / anti-diagonals</a>
+<a href="#matrix-rotate-transpose">rotate / transpose</a>
+<a class="group" href="#data-structures">Data Structures</a>
+<a href="#ds-array">array</a>
+<a href="#ds-hash-map">hash map</a>
+<a href="#ds-linked-list">linked list</a>
+<a href="#ds-doubly-linked-list">doubly linked list</a>
+<a href="#ds-binary-tree">binary tree</a>
+<a href="#ds-binary-search-tree">binary search tree</a>
+<a href="#ds-graph">graph</a>
+<a href="#ds-union-find">union find</a>
+<a href="#ds-union-find-optimized">union find optimized</a>
+<a href="#ds-trie">trie</a>
+<a class="group" href="#sorting-algorithms">Sorting Algorithms</a>
+<a href="#sort-bubble">bubble sort</a>
+<a href="#sort-selection">selection sort</a>
+<a href="#sort-insertion">insertion sort</a>
+<a href="#sort-shell">shell sort</a>
+<a href="#sort-merge">merge sort</a>
+<a href="#sort-quick">quick sort</a>
+<a href="#sort-tim">timsort</a>
+<a href="#sort-heap">heap sort</a>
+<a href="#sort-counting">counting sort</a>
+<a href="#sort-bucket">bucket sort</a>
+<a href="#sort-radix">radix sort</a>
+<a href="#sort-cube">cubesort</a>
+<a href="#sort-bogo">bogo sort</a>
+<a href="#sort-pancake">pancake sort</a>
+<a href="#sort-sleep">sleep sort</a>
+</nav>
+<main>
+<h1>LeetCode Cheatsheet</h1>
+<p>Python templates, data structures and Big-O notes.</p>
+<h2 id="big-o">Big O</h2>
+<section id="bigo-chart"><h3>Big-O Complexity Chart</h3>
+<svg viewBox="0 0 800 500">
+<path d="M50 450 L 50 0 L 800 0 L 800 450 Z" fill="rgba(255, 77, 77, 0.7)"/>
+<path d="M50 450 L 800 0 L 800 450 Z" fill="rgba(255, 161, 22, 0.7)"/>
+<path d="M50 450 L 800 450 L 800 330 Z" fill="rgba(255, 216, 102, 0.7)"/>
+<path d="M50 450 L 800 450 L 800 410 Z" fill="rgba(169, 220, 118, 0.7)"/>
+<path d="M50 450 L 800 450 L 800 440 Z" fill="rgba(63, 200, 111, 0.7)"/>
+<path d="M50 0 L 50 450 L 800 450" fill="transparent" stroke="black" stroke-width="2"/>
+<path d="M50 448 L 800 448" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="700" y="438" fill="black">O(log n), O(1)</text>
+<path d="M50 450 L 800 400" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="760" y="390" fill="black">O(n)</text>
+<path d="M50 450 Q 400 350, 800 150" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="630" y="190" fill="black">O(n log n)</text>
+<path d="M50 450 Q 180 380, 250 0" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="260" y="30" fill="black">O(n^2)</text>
+<path d="M50 450 C 100 430, 120 350, 120 0" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="125" y="20" fill="black">O(2^n)</text>
+<path d="M50 450 C 80 450, 80 350, 80 0" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="80" y="20" fill="black">O(n!)</text>
+<text font-size="20" x="0" y="0" transform="translate(30 230) rotate(-90)" fill="black">Operations</text>
+<text font-size="20" x="0" y="0" transform="translate(420 470)" fill="black">Elements</text>
+</svg>
+</section>
+<section id="bigo-data-structure-operations-table"><h3>Data Structure Operations</h3><div class="table">
+<table>
+<tbody>
+<tr>
+<th>Data Structure</th>
+<th colspan="8">Time Complexity</th>
+<th>Space Complexity</th>
+</tr>
+<tr>
+<th></th>
+<th colspan="4">Average</th>
+<th colspan="4">Worst</th>
+<th>Worst</th>
+</tr>
+<tr>
+<th></th>
+<th>Access</th>
+<th>Search</th>
+<th>Insertion</th>
+<th>Deletion</th>
+<th>Access</th>
+<th>Search</th>
+<th>Insertion</th>
+<th>Deletion</th>
+<th></th>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Array_data_structure" target="_blank">Array</a></td>
+<td class="green">Θ(1)</td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="green">O(1)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Stack_(abstract_data_type)" target="_blank">Stack</a></td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="green">O(1)</td>
+<td class="green">O(1)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Queue_(abstract_data_type)" target="_blank">Queue</a></td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="green">O(1)</td>
+<td class="green">O(1)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Singly_linked_list#Singly_linked_lists" target="_blank">Singly-Linked List</a></td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="green">O(1)</td>
+<td class="green">O(1)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Doubly_linked_list" target="_blank">Doubly-Linked List</a></td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="green">O(1)</td>
+<td class="green">O(1)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Skip_list" target="_blank">Skip List</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="orange">O(n log(n))</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Hash_table" target="_blank">Hash Table</a></td>
+<td class="gray">N/A</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="gray">N/A</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Binary_search_tree" target="_blank">Binary Search Tree</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Cartesian_tree" target="_blank">Cartesian Tree</a></td>
+<td class="gray">N/A</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="gray">N/A</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/B_tree" target="_blank">B-Tree</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Red-black_tree" target="_blank">Red-Black Tree</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Splay_tree" target="_blank">Splay Tree</a></td>
+<td class="gray">N/A</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="gray">N/A</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/AVL_tree" target="_blank">AVL Tree</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/K-d_tree" target="_blank">KD Tree</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<section id="bigo-sorting-algorithms-table"><h3>Array Sorting Algorithms</h3><div class="table">
+<table>
+<tbody>
+<tr>
+<th>Algorithm</th>
+<th colspan="3">Time Complexity</th>
+<th>Space Complexity</th>
+</tr>
+<tr>
+<th></th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Worst</th>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Quicksort" target="_blank">Quicksort</a></td>
+<td class="orange">Ω(n log(n))</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="red">O(n^2)</td>
+<td class="oliveGreen">O(log(n))</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Merge_sort" target="_blank">Mergesort</a></td>
+<td class="orange">Ω(n log(n))</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="orange">O(n log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Timsort" target="_blank">Timsort</a></td>
+<td class="yellow">Ω(n)</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="orange">O(n log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Heapsort" target="_blank">Heapsort</a></td>
+<td class="orange">Ω(n log(n))</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="orange">O(n log(n))</td>
+<td class="green">O(1)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Bubble_sort" target="_blank">Bubble Sort</a></td>
+<td class="yellow">Ω(n)</td>
+<td class="red">Θ(n^2)</td>
+<td class="red">O(n^2)</td>
+<td class="green">O(1)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Insertion_sort" target="_blank">Insertion Sort</a></td>
+<td class="yellow">Ω(n)</td>
+<td class="red">Θ(n^2)</td>
+<td class="red">O(n^2)</td>
+<td class="green">O(1)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Selection_sort" target="_blank">Selection Sort</a></td>
+<td class="red">Ω(n^2)</td>
+<td class="red">Θ(n^2)</td>
+<td class="red">O(n^2)</td>
+<td class="green">O(1)</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Tree_sort" target="_blank">Tree Sort</a></td>
+<td class="orange">Ω(n log(n))</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="red">O(n^2)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Shellsort" target="_blank">Shell Sort</a></td>
+<td class="orange">Ω(n log(n))</td>
+<td class="red">Θ(n(log(n))^2)</td>
+<td class="red">O(n(log(n))^2)</td>
+<td class="green">O(1)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Bucket_sort" target="_blank">Bucket Sort</a></td>
+<td class="green">Ω(n+k)</td>
+<td class="green">Θ(n+k)</td>
+<td class="red">O(n^2)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Radix_sort" target="_blank">Radix Sort</a></td>
+<td class="green">Ω(nk)</td>
+<td class="green">Θ(nk)</td>
+<td class="green">O(nk)</td>
+<td class="yellow">O(n+k)</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Counting_sort">Counting Sort</a></td>
+<td class="green">Ω(n+k)</td>
+<td class="green">Θ(n+k)</td>
+<td class="green">O(n+k)</td>
+<td class="yellow">O(k)</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Cubesort" target="_blank">Cubesort</a></td>
+<td class="yellow">Ω(n)</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="orange">O(n log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+
+<h2 id="array">Array</h2>
+<section id="array-two-pointers-one-input"><h3>two pointers: one input, opposite ends</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Start at both ends and move inward. Great for sorted arrays. O(n)</span>
+<span class="k">def</span> fn(arr):
+    ans = 0  <span class="c"># your result</span>
+    left = 0  <span class="c"># first index</span>
+    right = len(arr) - 1  <span class="c"># last index</span>
+
+    <span class="k">while</span> left &lt; right:  <span class="c"># stop when the pointers meet</span>
+        <span class="c"># TODO: logic with left and right</span>
+        <span class="k">if</span> CONDITION:  <span class="c"># CONDITION depends on the problem</span>
+            left += 1  <span class="c"># move the left pointer right</span>
+        <span class="k">else</span>:
+            right -= 1  <span class="c"># move the right pointer left</span>
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<section id="array-two-pointers-two-inputs"><h3>two pointers: two inputs, exhaust both</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Walk two arrays at the same time (e.g. merging). O(n + m)</span>
+<span class="k">def</span> fn(arr1, arr2):
+    i = 0  <span class="c"># pointer for arr1</span>
+    j = 0  <span class="c"># pointer for arr2</span>
+    ans = 0
+
+    <span class="k">while</span> i &lt; len(arr1) <span class="k">and</span> j &lt; len(arr2):  <span class="c"># run while both still have items</span>
+        <span class="c"># TODO: logic</span>
+        <span class="k">if</span> CONDITION:
+            i += 1  <span class="c"># advance in arr1</span>
+        <span class="k">else</span>:
+            j += 1  <span class="c"># advance in arr2</span>
+
+    <span class="k">while</span> i &lt; len(arr1):  <span class="c"># finish what is left of arr1</span>
+        <span class="c"># TODO: logic</span>
+        i += 1
+
+    <span class="k">while</span> j &lt; len(arr2):  <span class="c"># finish what is left of arr2</span>
+        <span class="c"># TODO: logic</span>
+        j += 1
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<section id="array-sliding-window"><h3>sliding window</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Longest / shortest subarray that meets a condition. O(n)</span>
+<span class="k">def</span> fn(arr):
+    n = len(arr)
+    window = 0  <span class="c"># running state of the window (sum, count...)</span>
+    left = 0  <span class="c"># left edge of the window</span>
+    ans = 0
+
+    <span class="k">for</span> right <span class="k">in</span> range(n):  <span class="c"># right edge grows the window</span>
+        <span class="c"># TODO: add arr[right] to window</span>
+
+        <span class="k">while</span> WINDOW_CONDITION_BROKEN:  <span class="c"># shrink until the window is valid again</span>
+            <span class="c"># TODO: remove arr[left] from window</span>
+            left += 1  <span class="c"># move the left edge</span>
+
+        <span class="c"># TODO: update ans</span>
+
+    <span class="k">return</span> ans  <span class="c"># best answer found</span>
+</code></pre></div></section>
+<section id="array-prefix-sum"><h3>prefix sum</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># prefix[i] = sum of arr[0..i]. Then sum(i..j) is O(1)</span>
+<span class="k">def</span> fn(arr):
+    n = len(arr)
+    prefix = [arr[0]]  <span class="c"># first prefix is the first item (arr must not be empty)</span>
+
+    <span class="k">for</span> i <span class="k">in</span> range(1, n):
+        prefix.append(prefix[-1] + arr[i])  <span class="c"># previous total + current item</span>
+
+    <span class="k">return</span> prefix
+</code></pre></div></section>
+<section id="array-string-building"><h3>efficient string building</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Strings are immutable: collect pieces in a list, then join. O(n)</span>
+<span class="k">def</span> fn(strs: list[str]):
+    ans = []  <span class="c"># list of pieces</span>
+
+    <span class="k">for</span> char <span class="k">in</span> strs:
+        ans.append(char)  <span class="c"># append is O(1)</span>
+
+    <span class="k">return</span> <span class="s">&#x27;&#x27;</span>.join(ans)  <span class="c"># join once at the end</span>
+</code></pre></div></section>
+<h2 id="hash-map">Hash Map</h2>
+<section id="hashmap-find-number-of-subarrays"><h3>find number of subarrays that fit an exact criteria</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Count subarrays with an exact sum (or count) of k. O(n)</span>
+<span class="k">from</span> collections <span class="k">import</span> defaultdict
+
+
+<span class="k">def</span> fn(arr, k):
+    counts = defaultdict(int)  <span class="c"># how often each prefix value was seen</span>
+    counts[0] = 1  <span class="c"># the empty prefix has value 0</span>
+    ans = curr = 0  <span class="c"># curr = running prefix value</span>
+
+    <span class="k">for</span> num <span class="k">in</span> arr:  <span class="c"># go through every item</span>
+        <span class="c"># TODO: logic to change curr</span>
+        <span class="c"># earlier prefixes that make a subarray equal to k</span>
+        ans += counts[curr - k]
+        counts[curr] += 1  <span class="c"># remember the current prefix</span>
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<section id="hashmap-sliding-window"><h3>sliding window</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Sliding window that uses a set / map to track its contents. O(n)</span>
+<span class="k">def</span> fn(arr):
+    window = set()  <span class="c"># what is inside the window</span>
+    ans = 0
+    left = 0  <span class="c"># left edge of the window</span>
+
+    <span class="k">for</span> right, ELEMENT <span class="k">in</span> enumerate(arr):  <span class="c"># ELEMENT is the value at index right</span>
+        <span class="c"># TODO: add arr[right] to window</span>
+
+        <span class="k">while</span> WINDOW_CONDITION_BROKEN:  <span class="c"># shrink until the window is valid again</span>
+            <span class="c"># TODO: remove arr[left] from window</span>
+            left += 1  <span class="c"># move the left edge</span>
+
+        <span class="c"># TODO: update ans</span>
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<h2 id="linked-list">Linked List</h2>
+<section id="linkedlist-fast-and-slow-pointer"><h3>fast and slow pointer</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Find the middle or detect a cycle. O(n) time, O(1) space</span>
+<span class="k">def</span> fn(head):
+    slow = head  <span class="c"># moves 1 step</span>
+    fast = head  <span class="c"># moves 2 steps</span>
+    ans = 0
+
+    <span class="k">while</span> fast <span class="k">and</span> fast.next:  <span class="c"># stop when fast reaches the end</span>
+        <span class="c"># TODO: logic</span>
+        slow = slow.next  <span class="c"># 1 step</span>
+        fast = fast.next.next  <span class="c"># 2 steps, so slow ends at the middle</span>
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<section id="linkedlist-reverse"><h3>reverse linked list</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Reverse the list in place. O(n) time, O(1) space</span>
+<span class="k">def</span> fn(head):
+    prev = <span class="k">None</span>  <span class="c"># the part already reversed</span>
+    curr = head  <span class="c"># node being processed</span>
+
+    <span class="k">while</span> curr:
+        nxt = curr.next  <span class="c"># save the next node before overwriting it</span>
+        curr.next = prev  <span class="c"># point backwards</span>
+        prev = curr  <span class="c"># step prev forward</span>
+        curr = nxt  <span class="c"># step curr forward</span>
+
+    <span class="k">return</span> prev  <span class="c"># new head</span>
+</code></pre></div></section>
+<h2 id="stack">Stack</h2>
+<section id="stack-monotonic-increasing"><h3>monotonic increasing stack</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Stack stays sorted small -&gt; big. Finds the next smaller element. O(n)</span>
+<span class="k">def</span> fn(arr):
+    stack = []
+    ans = 0
+
+    <span class="k">for</span> num <span class="k">in</span> arr:
+        <span class="k">while</span> stack <span class="k">and</span> stack[-1] &gt; num:  <span class="c"># pop everything bigger than num</span>
+            <span class="c"># TODO: logic</span>
+            stack.pop()
+        stack.append(num)  <span class="c"># push num, the order is still increasing</span>
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<section id="stack-monotonic-decreasing"><h3>monotonic decreasing stack</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Stack stays sorted big -&gt; small. Finds the next greater element. O(n)</span>
+<span class="k">def</span> fn(arr):
+    stack = []
+    ans = 0
+
+    <span class="k">for</span> num <span class="k">in</span> arr:
+        <span class="k">while</span> stack <span class="k">and</span> stack[-1] &lt; num:  <span class="c"># pop everything smaller than num</span>
+            <span class="c"># TODO: logic</span>
+            stack.pop()
+        stack.append(num)  <span class="c"># push num, the order is still decreasing</span>
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<h2 id="binary-tree">Binary Tree</h2>
+<section id="tree-dfs-recursive"><h3>DFS (recursive)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Visit every node, going deep first. O(n)</span>
+<span class="k">def</span> dfs(root):
+    <span class="k">if</span> <span class="k">not</span> root:  <span class="c"># base case: empty node</span>
+        <span class="k">return</span>
+
+    ans = 0
+
+    <span class="c"># TODO: logic</span>
+    dfs(root.left)  <span class="c"># explore the left subtree</span>
+    dfs(root.right)  <span class="c"># explore the right subtree</span>
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<section id="tree-dfs-iterative"><h3>DFS (iterative)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># DFS with your own stack instead of recursion. O(n)</span>
+<span class="k">def</span> dfs(root):
+    stack = [root]  <span class="c"># start with the root (assumes root is not None)</span>
+    ans = 0
+
+    <span class="k">while</span> stack:
+        node = stack.pop()  <span class="c"># LIFO: newest node first</span>
+        <span class="c"># TODO: logic</span>
+        <span class="k">if</span> node.left:  <span class="c"># push the children</span>
+            stack.append(node.left)
+        <span class="k">if</span> node.right:
+            stack.append(node.right)
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<section id="tree-bfs"><h3>BFS</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Visit the tree level by level. O(n)</span>
+<span class="k">from</span> collections <span class="k">import</span> deque
+
+
+<span class="k">def</span> fn(root):
+    que = deque([root])  <span class="c"># start with the root (assumes root is not None)</span>
+    ans = 0
+
+    <span class="k">while</span> que:
+        current_length = len(que)  <span class="c"># number of nodes on this level</span>
+        <span class="c"># TODO: logic for current level</span>
+        <span class="k">for</span> _ <span class="k">in</span> range(current_length):  <span class="c"># process exactly one level</span>
+            node = que.popleft()  <span class="c"># FIFO: oldest node first</span>
+            <span class="c"># TODO: logic</span>
+            <span class="k">if</span> node.left:  <span class="c"># queue the next level</span>
+                que.append(node.left)
+            <span class="k">if</span> node.right:
+                que.append(node.right)
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<h2 id="graph">Graph</h2>
+<section id="graph-dfs-recursive"><h3>DFS (recursive)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># graph[node] = list of neighbors. O(V + E)</span>
+<span class="k">def</span> fn(graph):
+    <span class="k">def</span> dfs(node):  <span class="c"># helper that explores from one node</span>
+        ans = 0
+        <span class="c"># TODO: logic</span>
+        <span class="k">for</span> neighbor <span class="k">in</span> graph[node]:  <span class="c"># visit each neighbor</span>
+            <span class="k">if</span> neighbor <span class="k">not</span> <span class="k">in</span> seen:  <span class="c"># skip visited nodes (avoids loops)</span>
+                seen.add(neighbor)
+                ans += dfs(neighbor)  <span class="c"># add the result from that branch</span>
+
+        <span class="k">return</span> ans
+
+    seen = {START_NODE}  <span class="c"># START_NODE is where you begin</span>
+
+    <span class="k">return</span> dfs(START_NODE)
+</code></pre></div></section>
+<section id="graph-dfs-iterative"><h3>DFS (iterative)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># DFS with a stack. O(V + E)</span>
+<span class="k">def</span> fn(graph):
+    stack = [START_NODE]  <span class="c"># nodes left to process</span>
+    seen = {START_NODE}  <span class="c"># nodes already discovered</span>
+    ans = 0
+
+    <span class="k">while</span> stack:
+        node = stack.pop()  <span class="c"># LIFO: go deep first</span>
+        <span class="c"># TODO: logic</span>
+        <span class="k">for</span> neighbor <span class="k">in</span> graph[node]:
+            <span class="k">if</span> neighbor <span class="k">not</span> <span class="k">in</span> seen:  <span class="c"># only add new nodes</span>
+                seen.add(neighbor)
+                stack.append(neighbor)
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<section id="graph-bfs"><h3>BFS</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Shortest path in an unweighted graph. O(V + E)</span>
+<span class="k">from</span> collections <span class="k">import</span> deque
+
+
+<span class="k">def</span> fn(graph):
+    que = deque([START_NODE])  <span class="c"># nodes left to process</span>
+    seen = {START_NODE}  <span class="c"># nodes already discovered</span>
+    ans = 0
+
+    <span class="k">while</span> que:
+        node = que.popleft()  <span class="c"># FIFO: closest nodes first</span>
+        <span class="c"># TODO: logic</span>
+        <span class="k">for</span> neighbor <span class="k">in</span> graph[node]:
+            <span class="k">if</span> neighbor <span class="k">not</span> <span class="k">in</span> seen:  <span class="c"># only add new nodes</span>
+                seen.add(neighbor)  <span class="c"># mark when queued, not when popped</span>
+                que.append(neighbor)
+
+    <span class="k">return</span> ans
+</code></pre></div></section>
+<section id="graph-dijkstra"><h3>Dijkstra (shortest path)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Shortest paths with non-negative weights. O((V + E) log V)</span>
+<span class="k">from</span> heapq <span class="k">import</span> heappop, heappush
+
+
+<span class="k">def</span> dijkstras(graph: list[list[tuple[int, int]]], source: int) -&gt; list[int]:
+    n = len(graph)
+    distances = [float(<span class="s">&#x27;inf&#x27;</span>)] * n  <span class="c"># unknown distances start at infinity</span>
+    distances[source] = 0  <span class="c"># distance to the start is 0</span>
+    heap = [(0, source)]  <span class="c"># min-heap of (distance, node)</span>
+
+    <span class="k">while</span> heap:
+        curr_dist, node = heappop(heap)  <span class="c"># closest node so far</span>
+
+        <span class="c"># old heap entry, a better path was found</span>
+        <span class="k">if</span> curr_dist &gt; distances[node]:
+            <span class="k">continue</span>
+
+        <span class="k">for</span> neighbor, weight <span class="k">in</span> graph[node]:
+            dist = curr_dist + weight  <span class="c"># distance going through node</span>
+
+            <span class="k">if</span> dist &lt; distances[neighbor]:  <span class="c"># found a shorter path</span>
+                distances[neighbor] = dist
+                heappush(heap, (dist, neighbor))  <span class="c"># queue the neighbor</span>
+
+    <span class="k">return</span> distances
+</code></pre></div></section>
+<section id="graph-bellman-ford"><h3>Bellman-Ford (shortest path)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Shortest paths, negative weights allowed. O(V * E)</span>
+<span class="k">def</span> bellman_ford(n: int, edges: list[tuple[int, int, int]], source: int) -&gt; list[int]:
+    distances = [float(<span class="s">&#x27;inf&#x27;</span>)] * n  <span class="c"># unknown distances start at infinity</span>
+    distances[source] = 0
+
+    <span class="k">for</span> _ <span class="k">in</span> range(n - 1):  <span class="c"># a shortest path has at most n-1 edges</span>
+        <span class="k">for</span> u, v, w <span class="k">in</span> edges:
+            <span class="c"># relax: is going through u shorter?</span>
+            <span class="k">if</span> distances[u] != float(<span class="s">&#x27;inf&#x27;</span>) <span class="k">and</span> distances[u] + w &lt; distances[v]:
+                distances[v] = distances[u] + w
+
+    <span class="k">for</span> u, v, w <span class="k">in</span> edges:  <span class="c"># one extra pass</span>
+        <span class="c"># still improving means there is a negative cycle</span>
+        <span class="k">if</span> distances[u] != float(<span class="s">&#x27;inf&#x27;</span>) <span class="k">and</span> distances[u] + w &lt; distances[v]:
+            <span class="k">return</span> []  <span class="c"># no valid answer</span>
+
+    <span class="k">return</span> distances
+</code></pre></div></section>
+<section id="graph-kahn"><h3>Kahn (topological sort)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Topological sort of a directed graph. O(V + E)</span>
+<span class="k">from</span> collections <span class="k">import</span> defaultdict, deque
+
+
+<span class="k">def</span> kahn_topological_sort(graph: dict[int, list[int]]) -&gt; list[int]:
+    result = []
+    indegree = defaultdict(int)  <span class="c"># indegree = number of incoming edges</span>
+
+    <span class="k">for</span> vertices <span class="k">in</span> graph.values():
+        <span class="k">for</span> v <span class="k">in</span> vertices:
+            indegree[v] += 1
+
+    <span class="c"># start with nodes that have no prerequisites</span>
+    que = deque([node <span class="k">for</span> node <span class="k">in</span> graph <span class="k">if</span> <span class="k">not</span> indegree[node]])
+
+    <span class="k">while</span> que:
+        node = que.popleft()
+        result.append(node)  <span class="c"># add it to the ordering</span>
+
+        <span class="k">for</span> neighbor <span class="k">in</span> graph[node]:
+            indegree[neighbor] -= 1  <span class="c"># remove the edge node -&gt; neighbor</span>
+
+            <span class="k">if</span> <span class="k">not</span> indegree[neighbor]:  <span class="c"># all prerequisites are done</span>
+                que.append(neighbor)
+
+    <span class="c"># shorter result means the graph has a cycle</span>
+    <span class="k">return</span> result <span class="k">if</span> len(result) == len(graph) <span class="k">else</span> []
+</code></pre></div></section>
+<section id="graph-kruskal"><h3>Kruskal (mst)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Minimum spanning tree: take the cheapest edges first. O(E log E)</span>
+<span class="c"># Edges are (weight, u, v). Needs UnionFind (see Data Structures)</span>
+<span class="k">def</span> kruskal_mst(n: int, edges: list[tuple[int, int, int]]) -&gt; list[tuple[int, int, int]]:
+    mst = []
+    uf = UnionFind(n)  <span class="c"># tracks which nodes are connected</span>
+    edges.sort()  <span class="c"># cheapest first</span>
+
+    <span class="k">for</span> w, u, v <span class="k">in</span> edges:
+        <span class="k">if</span> <span class="k">not</span> uf.connected(u, v):  <span class="c"># skip edges that would make a cycle</span>
+            uf.union(u, v)  <span class="c"># connect the two groups</span>
+            mst.append((w, u, v))
+
+    <span class="k">return</span> mst
+</code></pre></div></section>
+<section id="graph-prim"><h3>Prim (mst)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Minimum spanning tree. Edges are (weight, u, v). Needs UnionFind</span>
+<span class="c"># NOTE: despite the name, this is Kruskal&#x27;s method using a heap.</span>
+<span class="c"># Real Prim grows the tree outward from one start node.</span>
+<span class="k">from</span> heapq <span class="k">import</span> heappop
+
+
+<span class="k">def</span> prim_mst(n: int, edges: list[tuple[int, int, int]]) -&gt; list[tuple[int, int, int]]:
+    mst = []
+    uf = UnionFind(n)
+    edges.sort()  <span class="c"># a sorted list is already a valid heap</span>
+
+    <span class="k">while</span> edges:
+        w, u, v = heappop(edges)  <span class="c"># cheapest remaining edge (this empties edges)</span>
+
+        <span class="k">if</span> <span class="k">not</span> uf.connected(u, v):  <span class="c"># skip edges that would make a cycle</span>
+            uf.union(u, v)
+            mst.append((w, u, v))
+
+    <span class="k">return</span> mst
+</code></pre></div></section>
+<h2 id="heap">Heap</h2>
+<section id="heap-find-top-k-elements"><h3>find top k elements</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Keep only the k biggest (by CRITERIA). O(n log k)</span>
+<span class="k">from</span> heapq <span class="k">import</span> heappop, heappush
+
+
+<span class="k">def</span> fn(arr, k):
+    heap = []  <span class="c"># min-heap</span>
+
+    <span class="k">for</span> num <span class="k">in</span> arr:
+        <span class="c"># TODO: logic to push onto heap according to problem&#x27;s criteria</span>
+        heappush(heap, (CRITERIA, num))  <span class="c"># CRITERIA is the value you rank by</span>
+
+        <span class="k">if</span> len(heap) &gt; k:  <span class="c"># too many items</span>
+            heappop(heap)  <span class="c"># drop the smallest</span>
+
+    <span class="c"># NOTE: items are (CRITERIA, num) pairs, not just num</span>
+    <span class="k">return</span> [num <span class="k">for</span> num <span class="k">in</span> heap]
+</code></pre></div></section>
+<h2 id="binary-search">Binary Search</h2>
+<section id="binarysearch-binary-search"><h3>binary search</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Find target in a sorted array. O(log n)</span>
+<span class="k">def</span> fn(arr, target):
+    left = 0  <span class="c"># first index</span>
+    right = len(arr) - 1  <span class="c"># last index (inclusive)</span>
+
+    <span class="k">while</span> left &lt;= right:
+        mid = (left + right) // 2  <span class="c"># middle index</span>
+
+        <span class="k">if</span> arr[mid] == target:  <span class="c"># found it</span>
+            <span class="c"># TODO: logic</span>
+            <span class="k">return</span>
+        <span class="k">if</span> arr[mid] &gt; target:  <span class="c"># target is on the left side</span>
+            right = mid - 1  <span class="c"># drop the right half</span>
+        <span class="k">else</span>:
+            left = mid + 1  <span class="c"># drop the left half</span>
+
+    <span class="k">return</span> left  <span class="c"># not found: where target would be inserted</span>
+</code></pre></div></section>
+<section id="binarysearch-duplicate-elements-left-insertion"><h3>duplicate elements, left-most insertion point</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># First position of target when there are duplicates (bisect_left)</span>
+<span class="k">def</span> fn(arr, target):
+    left = 0
+    right = len(arr)  <span class="c"># one past the end (exclusive)</span>
+
+    <span class="k">while</span> left &lt; right:
+        mid = (left + right) // 2
+
+        <span class="k">if</span> arr[mid] &gt;= target:  <span class="c"># keep mid, look further left</span>
+            right = mid
+        <span class="k">else</span>:
+            left = mid + 1  <span class="c"># mid is too small</span>
+
+    <span class="k">return</span> left  <span class="c"># first index with a value &gt;= target</span>
+</code></pre></div></section>
+<section id="binarysearch-duplicate-elements-right-insertion"><h3>duplicate elements, right-most insertion point</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Position after the last target (bisect_right)</span>
+<span class="k">def</span> fn(arr, target):
+    left = 0
+    right = len(arr)  <span class="c"># one past the end (exclusive)</span>
+
+    <span class="k">while</span> left &lt; right:
+        mid = (left + right) // 2
+
+        <span class="k">if</span> arr[mid] &gt; target:  <span class="c"># keep mid, look further left</span>
+            right = mid
+        <span class="k">else</span>:
+            left = mid + 1  <span class="c"># mid can still be &lt;= target, go right</span>
+
+    <span class="k">return</span> left  <span class="c"># first index with a value &gt; target</span>
+</code></pre></div></section>
+<section id="binarysearch-greedy-minimum"><h3>greedy (minimum)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Binary search on the answer: smallest value that passes check()</span>
+<span class="k">def</span> fn(arr):
+    <span class="k">def</span> check(x):  <span class="c"># True if x works</span>
+        <span class="k">return</span> BOOLEAN
+
+    left = MINIMUM_POSSIBLE_ANSWER  <span class="c"># smallest answer to try</span>
+    right = MAXIMUM_POSSIBLE_ANSWER  <span class="c"># biggest answer to try</span>
+
+    <span class="k">while</span> left &lt;= right:
+        mid = (left + right) // 2
+
+        <span class="k">if</span> check(mid):
+            right = mid - 1  <span class="c"># works, try smaller</span>
+        <span class="k">else</span>:
+            left = mid + 1  <span class="c"># fails, try bigger</span>
+
+    <span class="k">return</span> left  <span class="c"># smallest value that works</span>
+</code></pre></div></section>
+<section id="binarysearch-greedy-maximum"><h3>greedy (maximum)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Binary search on the answer: biggest value that passes check()</span>
+<span class="k">def</span> fn(arr):
+    <span class="k">def</span> check(x):  <span class="c"># True if x works</span>
+        <span class="k">return</span> BOOLEAN
+
+    left = MINIMUM_POSSIBLE_ANSWER  <span class="c"># smallest answer to try</span>
+    right = MAXIMUM_POSSIBLE_ANSWER  <span class="c"># biggest answer to try</span>
+
+    <span class="k">while</span> left &lt;= right:
+        mid = (left + right) // 2
+
+        <span class="k">if</span> check(mid):
+            left = mid + 1  <span class="c"># works, try bigger</span>
+        <span class="k">else</span>:
+            right = mid - 1  <span class="c"># fails, try smaller</span>
+
+    <span class="k">return</span> right  <span class="c"># biggest value that works</span>
+</code></pre></div></section>
+<h2 id="backtracking">Backtracking</h2>
+<section id="backtracking-backtracking"><h3>backtracking</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Try every option, undo, try the next. This is a template (pseudocode)</span>
+<span class="k">def</span> backtrack(curr, OTHER_ARGUMENTS...):
+    <span class="k">if</span> (BASE_CASE):  <span class="c"># a full solution (or dead end) was reached</span>
+        <span class="c"># TODO: modify answer</span>
+        <span class="k">return</span>
+
+    ans = 0  <span class="c"># number of solutions found</span>
+
+    <span class="k">for</span> (ITERATE_OVER_INPUT):  <span class="c"># every choice available at this step</span>
+        <span class="c"># TODO: modify current state</span>
+        ans += backtrack(curr, OTHER_ARGUMENTS...)  <span class="c"># recurse with that choice</span>
+        <span class="c"># TODO: undo modification of current state</span>
+
+    <span class="k">return</span> ans  <span class="c"># total</span>
+</code></pre></div></section>
+<h2 id="dynamic-programming">Dynamic Programming</h2>
+<section id="dp-top-down"><h3>DP top-down</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Recursion + memo: each state is solved once</span>
+<span class="k">from</span> functools <span class="k">import</span> cache  <span class="c"># FIXED: import was missing</span>
+
+
+<span class="k">def</span> fn(arr):
+    @cache  <span class="c"># remembers results by STATE</span>
+    <span class="k">def</span> dp(STATE):
+        <span class="k">if</span> BASE_CASE:  <span class="c"># smallest problem, answer is known</span>
+            <span class="k">return</span> 0
+        <span class="k">return</span> RECURRENCE_RELATION(STATE)  <span class="c"># build from smaller states</span>
+
+    <span class="k">return</span> dp(STATE_FOR_WHOLE_INPUT)  <span class="c"># solve the full problem</span>
+</code></pre></div></section>
+<section id="dp-bottom-up"><h3>DP bottom-up</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Fill a table from the smallest state up (no recursion)</span>
+<span class="k">def</span> fn(arr):
+    <span class="k">if</span> BASE_CASE:  <span class="c"># trivial input</span>
+        <span class="k">return</span> 0
+
+    dp = [BASE_CASE] * (STATE_FOR_WHOLE_INPUT + 1)  <span class="c"># one slot per state</span>
+
+    <span class="c"># smallest to biggest</span>
+    <span class="k">for</span> STATE <span class="k">in</span> range(SMALLEST_SUBPROBLEM, STATE_FOR_WHOLE_INPUT + 1):
+        <span class="k">if</span> BASE_CASE:
+            dp[STATE] = BASE_CASE  <span class="c"># known answers</span>
+        <span class="k">else</span>:
+            dp[STATE] = RECURRENCE_RELATION(STATE)  <span class="c"># uses earlier entries of dp</span>
+
+    <span class="k">return</span> dp[STATE_FOR_WHOLE_INPUT]  <span class="c"># answer for the whole input</span>
+</code></pre></div></section>
+<section id="dp-kadane"><h3>Kadane (max-sum subarray)</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Biggest sum of a contiguous subarray. O(n) time, O(1) space</span>
+<span class="k">def</span> kadane(arr: list[int]) -&gt; int:
+    <span class="c"># start with the first item (arr must not be empty)</span>
+    curr_sub = max_sub = arr[0]
+
+    <span class="k">for</span> num <span class="k">in</span> arr[1:]:
+        <span class="c"># extend the subarray, or start again at num</span>
+        curr_sub = max(curr_sub + num, num)
+        max_sub = max(max_sub, curr_sub)  <span class="c"># keep the best seen</span>
+
+    <span class="k">return</span> max_sub
+</code></pre></div></section>
+<h2 id="bit-manipulation">Bit Manipulation</h2>
+<section id="bitmanipulation-test-kth-bit"><h3>test kth-bit</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Is bit k (counting from 0, on the right) set?</span>
+<span class="k">def</span> test_kth_bit(num: int, k: int) -&gt; bool:
+    <span class="k">return</span> num &amp; (1 &lt;&lt; k) != 0  <span class="c"># 1 &lt;&lt; k is a mask with only bit k</span>
+</code></pre></div></section>
+<section id="bitmanipulation-set-kth-bit"><h3>set kth bit</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Turn bit k on</span>
+<span class="k">def</span> set_kth_bit(num: int, k: int) -&gt; int:
+    <span class="k">return</span> num | (1 &lt;&lt; k)  <span class="c"># OR with the mask</span>
+</code></pre></div></section>
+<section id="bitmanipulation-clear-kth-bit"><h3>clear kth bit</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Turn bit k off</span>
+<span class="k">def</span> clear_kth_bit(num: int, k: int) -&gt; int:
+    <span class="k">return</span> num &amp; ~(1 &lt;&lt; k)  <span class="c"># AND with the inverted mask</span>
+</code></pre></div></section>
+<section id="bitmanipulation-toggle-kth-bit"><h3>toggle kth bit</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Flip bit k</span>
+<span class="k">def</span> toggle_kth_bit(num: int, k: int) -&gt; int:
+    <span class="k">return</span> num ^ (1 &lt;&lt; k)  <span class="c"># XOR with the mask</span>
+</code></pre></div></section>
+<section id="bitmanipulation-get-rightmost-bit"><h3>get rightmost bit</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Value of the lowest set bit, e.g. 12 (1100) -&gt; 4 (0100)</span>
+<span class="k">def</span> get_rightmost_set_bit(num: int) -&gt; int:
+    <span class="k">return</span> num &amp; -num  <span class="c"># two&#x27;s complement trick</span>
+</code></pre></div></section>
+<section id="bitmanipulation-count-set-bits"><h3>count set bits</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Number of 1s in binary, e.g. 13 (1101) -&gt; 3</span>
+<span class="k">def</span> count_set_bits(num: int) -&gt; int:
+    <span class="k">return</span> bin(num).count(<span class="s">&#x27;1&#x27;</span>)  <span class="c"># count the 1s in the binary string</span>
+</code></pre></div></section>
+<section id="bitmanipulation-multiply-power-of-two"><h3>multiply by 2^k</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># num * 2^k</span>
+<span class="k">def</span> multiply_by_power_of_two(num: int, k: int) -&gt; int:
+    <span class="k">return</span> num &lt;&lt; k  <span class="c"># shift bits left</span>
+</code></pre></div></section>
+<section id="bitmanipulation-divide-power-of-two"><h3>divide by 2^k</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># num // 2^k</span>
+<span class="k">def</span> divide_by_power_of_two(num: int, k: int) -&gt; int:
+    <span class="k">return</span> num &gt;&gt; k  <span class="c"># shift bits right</span>
+</code></pre></div></section>
+<section id="bitmanipulation-check-power-of-two"><h3>check if number is power of 2</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># A power of two has exactly one bit set</span>
+<span class="k">def</span> is_power_of_two(num: int) -&gt; bool:
+    <span class="k">return</span> num &gt; 0 <span class="k">and</span> (num &amp; (num - 1)) == 0  <span class="c"># FIXED: 0 is not one  # removes the lowest set bit</span>
+</code></pre></div></section>
+<section id="bitmanipulation-swap-variables"><h3>swap two variables</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># XOR swap without a temp variable (in Python: a, b = b, a)</span>
+<span class="k">def</span> swap_variables(num1: int, num2: int) -&gt; tuple:
+    num1 ^= num2  <span class="c"># num1 holds both values mixed</span>
+    num2 ^= num1  <span class="c"># num2 becomes the old num1</span>
+    num1 ^= num2  <span class="c"># num1 becomes the old num2</span>
+    <span class="k">return</span> num1, num2
+</code></pre></div></section>
+<h2 id="matrix">Matrix</h2>
+<section id="matrix-create-copy"><h3>create / copy</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Make a new r x c grid, or copy one</span>
+<span class="k">def</span> fn(matrix: list[list[int]]):
+    r = len(matrix)  <span class="c"># rows</span>
+    c = len(matrix[0])  <span class="c"># columns</span>
+
+    <span class="c"># all zeros (never use [[0] * c] * r)</span>
+    create_matrix = [[0 <span class="k">for</span> _ <span class="k">in</span> range(c)] <span class="k">for</span> _ <span class="k">in</span> range(r)]
+    copy_matrix = [row[:] <span class="k">for</span> row <span class="k">in</span> matrix]  <span class="c"># copy each row</span>
+</code></pre></div></section>
+<section id="matrix-diagonals"><h3>diagonals / anti-diagonals</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Read both diagonals of a matrix</span>
+<span class="k">def</span> fn(matrix: list[list[int]]):
+    r = len(matrix)  <span class="c"># rows</span>
+    c = len(matrix[0])  <span class="c"># columns</span>
+
+    <span class="c"># top-left to bottom-right</span>
+    main_diagonal = [matrix[i][i] <span class="k">for</span> i <span class="k">in</span> range(min(r, c))]
+    <span class="c"># ~i means -i-1: top-right to bottom-left</span>
+    anti_diagonal = [matrix[i][~i] <span class="k">for</span> i <span class="k">in</span> range(min(r, c))]
+</code></pre></div></section>
+<section id="matrix-rotate-transpose"><h3>rotate / transpose</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Transpose, or rotate by 90 degrees</span>
+<span class="k">def</span> fn(matrix: list[list[int]]):
+    r = len(matrix)
+    c = len(matrix[0])
+
+    transpose_tuple = zip(*matrix)  <span class="c"># zip(*matrix) groups the columns</span>
+    transpose = [list(row) <span class="k">for</span> row <span class="k">in</span> transpose_tuple]  <span class="c"># rows become columns</span>
+    <span class="c"># reverse row order = 90 degrees counterclockwise</span>
+    rotate_left = transpose[::-1]
+    <span class="c"># reverse each row = 90 degrees clockwise</span>
+    rotate_right = [row[::-1] <span class="k">for</span> row <span class="k">in</span> transpose]
+</code></pre></div></section>
+<h2 id="data-structures">Data Structures</h2>
+<section id="ds-array"><h3>array</h3>
+<p>A fixed block of slots in a row, read by index. Reading or writing by index is O(1). Searching, or inserting in the middle, is O(n). In Python you normally use a list.</p>
+<div class="code"><button>copy</button><pre><code><span class="k">from</span> typing <span class="k">import</span> Any
+
+
+<span class="k">class</span> Array:
+    <span class="k">def</span> __init__(self, size: int) -&gt; <span class="k">None</span>:
+        self.size = size
+        self.data = [<span class="k">None</span>] * size  <span class="c"># fixed number of empty slots</span>
+
+    <span class="k">def</span> __getitem__(self, index: int) -&gt; Any:
+        <span class="k">return</span> self.data[index]  <span class="c"># read by index, O(1)</span>
+
+    <span class="k">def</span> __setitem__(self, index: int, value: Any) -&gt; <span class="k">None</span>:
+        self.data[index] = value  <span class="c"># write by index, O(1)</span>
+
+    <span class="k">def</span> __len__(self) -&gt; int:
+        <span class="k">return</span> len(self.data)  <span class="c"># number of slots</span>
+
+    <span class="k">def</span> __repr__(self) -&gt; str:
+        <span class="k">return</span> repr(self.data)
+</code></pre></div></section>
+<section id="ds-hash-map"><h3>hash map</h3>
+<p>Stores key → value pairs. A hash function turns the key into a bucket, so insert, lookup and delete are O(1) on average. Use it to count things or remember what you have seen. In Python: dict and set.</p>
+<div class="code"><button>copy</button><pre><code><span class="c"># Simplified: no collision handling, so keys in the same bucket overwrite</span>
+<span class="k">from</span> typing <span class="k">import</span> Any
+
+
+<span class="k">class</span> HashMap:
+    <span class="k">def</span> __init__(self) -&gt; <span class="k">None</span>:
+        self.size = 100000  <span class="c"># number of buckets</span>
+        self.bucket = [<span class="k">None</span>] * self.size
+
+    <span class="k">def</span> _hash(self, key: int) -&gt; int:
+        <span class="k">return</span> hash(key) % self.size  <span class="c"># turn the key into a bucket index</span>
+
+    <span class="k">def</span> __setitem__(self, key: int, value: Any) -&gt; <span class="k">None</span>:
+        self.bucket[self._hash(key)] = value  <span class="c"># insert or update, O(1)</span>
+
+    <span class="k">def</span> __getitem__(self, key: int) -&gt; Any:
+        <span class="c"># lookup, O(1). Missing keys give None</span>
+        <span class="k">return</span> self.bucket[self._hash(key)]
+
+    <span class="k">def</span> __delitem__(self, key: int) -&gt; <span class="k">None</span>:
+        self.bucket[self._hash(key)] = <span class="k">None</span>  <span class="c"># delete, O(1)</span>
+</code></pre></div></section>
+<section id="ds-linked-list"><h3>linked list</h3>
+<p>Nodes chained by a &quot;next&quot; pointer. Adding or removing at a spot you already hold is O(1), but finding an item is O(n) because you walk from the head.</p>
+<div class="code"><button>copy</button><pre><code><span class="k">from</span> typing <span class="k">import</span> Any
+
+
+<span class="k">class</span> ListNode:
+    <span class="k">def</span> __init__(self, data: Any) -&gt; <span class="k">None</span>:
+        self.data = data  <span class="c"># value stored in the node</span>
+        self.next = <span class="k">None</span>  <span class="c"># link to the next node</span>
+
+    <span class="k">def</span> __repr__(self) -&gt; str:
+        <span class="k">return</span> f&#x27;[{self.data}]&#x27;
+
+
+<span class="k">class</span> LinkedList:
+    <span class="k">def</span> __init__(self) -&gt; <span class="k">None</span>:
+        self.head = <span class="k">None</span>  <span class="c"># empty list</span>
+
+    <span class="k">def</span> append(self, data: Any) -&gt; <span class="k">None</span>:
+        <span class="k">if</span> <span class="k">not</span> self.head:  <span class="c"># empty list: the new node is the head</span>
+            self.head = ListNode(data)
+            <span class="k">return</span>
+
+        curr = self.head
+
+        <span class="k">while</span> curr.next:  <span class="c"># walk to the last node, O(n)</span>
+            curr = curr.next
+
+        curr.next = ListNode(data)  <span class="c"># link the new node at the end</span>
+
+    <span class="k">def</span> delete(self, data: Any) -&gt; <span class="k">None</span>:
+        <span class="k">if</span> <span class="k">not</span> self.head:
+            <span class="k">return</span>
+
+        <span class="k">if</span> self.head.data == data:  <span class="c"># removing the head</span>
+            self.head = self.head.next
+            <span class="k">return</span>
+
+        prev = <span class="k">None</span>
+        curr = self.head
+
+        <span class="k">while</span> curr:
+            <span class="k">if</span> curr.data == data:
+                prev.next = curr.next  <span class="c"># skip over the node</span>
+                <span class="k">return</span>
+
+            prev = curr  <span class="c"># remember the node behind</span>
+            curr = curr.next
+
+    <span class="k">def</span> reverse(self) -&gt; <span class="k">None</span>:
+        prev = <span class="k">None</span>
+        curr = self.head
+
+        <span class="k">while</span> curr:
+            nxt = curr.next
+            curr.next = prev  <span class="c"># point backwards</span>
+            prev = curr
+            curr = nxt
+
+        self.head = prev  <span class="c"># old tail is the new head</span>
+
+    <span class="k">def</span> __repr__(self) -&gt; str:
+        <span class="k">if</span> <span class="k">not</span> self.head:
+            <span class="k">return</span> <span class="s">&#x27;None&#x27;</span>
+
+        nodes = []
+        node = self.head
+
+        <span class="k">while</span> node:
+            nodes.append(repr(node))
+            node = node.next
+
+        <span class="k">return</span> <span class="s">&#x27; -&gt; &#x27;</span>.join(nodes) + <span class="s">&#x27; -&gt; None&#x27;</span>
+</code></pre></div></section>
+<section id="ds-doubly-linked-list"><h3>doubly linked list</h3>
+<p>A linked list where each node also points back to the previous one. You can walk both ways and remove a node you hold in O(1). Used in LRU caches.</p>
+<div class="code"><button>copy</button><pre><code><span class="k">from</span> typing <span class="k">import</span> Any
+
+
+<span class="k">class</span> ListNode:
+    <span class="k">def</span> __init__(self, data: Any) -&gt; <span class="k">None</span>:
+        self.data = data
+        self.prev = <span class="k">None</span>  <span class="c"># link to the previous node</span>
+        self.next = <span class="k">None</span>  <span class="c"># link to the next node</span>
+
+    <span class="k">def</span> __repr__(self) -&gt; str:
+        <span class="k">return</span> f&#x27;[{self.data}]&#x27;
+
+
+<span class="k">class</span> DoublyLinkedList:
+    <span class="k">def</span> __init__(self) -&gt; <span class="k">None</span>:
+        self.head = <span class="k">None</span>  <span class="c"># empty list</span>
+
+    <span class="k">def</span> append(self, data: Any) -&gt; <span class="k">None</span>:
+        <span class="k">if</span> <span class="k">not</span> self.head:
+            self.head = ListNode(data)
+            <span class="k">return</span>
+
+        curr = self.head
+
+        <span class="k">while</span> curr.next:  <span class="c"># walk to the last node, O(n)</span>
+            curr = curr.next
+
+        new_node = ListNode(data)
+        curr.next = new_node  <span class="c"># link forward</span>
+        new_node.prev = curr  <span class="c"># link back</span>
+
+    <span class="k">def</span> delete(self, data: Any) -&gt; <span class="k">None</span>:
+        <span class="k">if</span> <span class="k">not</span> self.head:
+            <span class="k">return</span>
+
+        <span class="k">if</span> self.head.data == data:  <span class="c"># removing the head</span>
+            self.head = self.head.next
+            <span class="k">if</span> self.head:
+                self.head.prev = <span class="k">None</span>
+            <span class="k">return</span>
+
+        curr = self.head
+        <span class="k">while</span> curr:
+            <span class="k">if</span> curr.data == data:
+                prev_node = curr.prev
+                prev_node.next = curr.next  <span class="c"># skip over the node</span>
+                <span class="k">if</span> curr.next:
+                    curr.next.prev = prev_node  <span class="c"># fix the back link too</span>
+                <span class="k">return</span>
+            curr = curr.next
+
+    <span class="k">def</span> reverse(self) -&gt; <span class="k">None</span>:
+        curr = self.head
+        prev = <span class="k">None</span>
+
+        <span class="k">while</span> curr:
+            nxt = curr.next
+            curr.next = prev  <span class="c"># swap the direction of both links</span>
+            curr.prev = nxt
+            prev = curr
+            curr = nxt
+
+        self.head = prev  <span class="c"># old tail is the new head</span>
+
+    <span class="k">def</span> __repr__(self) -&gt; str:
+        <span class="k">if</span> <span class="k">not</span> self.head:
+            <span class="k">return</span> <span class="s">&#x27;None&#x27;</span>
+
+        nodes = []
+        curr = self.head
+
+        <span class="k">while</span> curr:
+            nodes.append(repr(curr))
+            curr = curr.next
+
+        <span class="k">return</span> <span class="s">&#x27; &lt;-&gt; &#x27;</span>.join(nodes) + <span class="s">&#x27; &lt;-&gt; None&#x27;</span>
+</code></pre></div></section>
+<section id="ds-binary-tree"><h3>binary tree</h3>
+<p>Each node has at most two children, left and right. Most tree problems are solved by visiting every node with DFS or BFS, in O(n).</p>
+<div class="code"><button>copy</button><pre><code><span class="c"># TreeNode | None type hints need Python 3.10+</span>
+<span class="k">from</span> typing <span class="k">import</span> Any
+
+
+<span class="k">class</span> TreeNode:
+    <span class="k">def</span> __init__(self, data: Any) -&gt; <span class="k">None</span>:
+        self.data = data
+        self.left = <span class="k">None</span>
+        self.right = <span class="k">None</span>
+
+
+<span class="k">class</span> BinaryTree:
+    <span class="k">def</span> __init__(self) -&gt; <span class="k">None</span>:
+        self.root = <span class="k">None</span>  <span class="c"># empty tree</span>
+
+    <span class="k">def</span> insert(self, data: Any) -&gt; <span class="k">None</span>:
+        <span class="k">if</span> <span class="k">not</span> self.root:
+            self.root = TreeNode(data)
+        <span class="k">else</span>:
+            self.insert_node(self.root, data)
+
+    <span class="k">def</span> insert_node(self, node: TreeNode | <span class="k">None</span>, data: Any) -&gt; TreeNode:
+        <span class="k">if</span> <span class="k">not</span> node:
+            <span class="k">return</span> TreeNode(data)
+
+        <span class="k">if</span> <span class="k">not</span> node.left:  <span class="c"># fill the left child first</span>
+            node.left = TreeNode(data)
+        <span class="k">elif</span> <span class="k">not</span> node.right:  <span class="c"># then the right child</span>
+            node.right = TreeNode(data)
+        <span class="k">else</span>:
+            <span class="c"># both taken: go down the left side (tree is not balanced)</span>
+            node.left = self.insert_node(node.left, data)
+
+        <span class="k">return</span> node
+
+    <span class="k">def</span> __repr__(self) -&gt; str:
+        <span class="c"># draw the tree sideways, root on the left</span>
+        <span class="k">return</span> <span class="s">&#x27;Empty tree&#x27;</span> <span class="k">if</span> <span class="k">not</span> self.root <span class="k">else</span> self._print_tree(self.root, <span class="s">&#x27;&#x27;</span>, <span class="k">True</span>)
+
+    <span class="k">def</span> _print_tree(self, node: TreeNode | <span class="k">None</span>, prefix: str, is_left: bool) -&gt; str:
+        <span class="k">if</span> node <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">return</span> <span class="s">&#x27;&#x27;</span>
+
+        result = <span class="s">&#x27;&#x27;</span>
+        result += self._print_tree(node.right, prefix + (<span class="s">&#x27;│   &#x27;</span> <span class="k">if</span> is_left <span class="k">else</span> <span class="s">&#x27;    &#x27;</span>), <span class="k">False</span>)
+        result += prefix + (<span class="s">&#x27;└── &#x27;</span> <span class="k">if</span> is_left <span class="k">else</span> <span class="s">&#x27;┌── &#x27;</span>) + str(node.data) + <span class="s">&#x27;\n&#x27;</span>
+        result += self._print_tree(node.left, prefix + (<span class="s">&#x27;    &#x27;</span> <span class="k">if</span> is_left <span class="k">else</span> <span class="s">&#x27;│   &#x27;</span>), <span class="k">True</span>)
+
+        <span class="k">return</span> result
+</code></pre></div></section>
+<section id="ds-binary-search-tree"><h3>binary search tree</h3>
+<p>A binary tree where smaller values go left and bigger ones go right. Search and insert are O(log n) when balanced, O(n) when it turns into a chain. Reading it in order gives sorted values.</p>
+<div class="code"><button>copy</button><pre><code><span class="c"># TreeNode | None type hints need Python 3.10+</span>
+<span class="k">from</span> typing <span class="k">import</span> Any
+
+
+<span class="k">class</span> TreeNode:
+    <span class="k">def</span> __init__(self, data: Any) -&gt; <span class="k">None</span>:
+        self.data = data
+        self.left = <span class="k">None</span>
+        self.right = <span class="k">None</span>
+
+
+<span class="k">class</span> BinarySearchTree:
+    <span class="k">def</span> __init__(self) -&gt; <span class="k">None</span>:
+        self.root = <span class="k">None</span>  <span class="c"># empty tree</span>
+
+    <span class="k">def</span> insert(self, data: Any) -&gt; <span class="k">None</span>:
+        <span class="k">if</span> <span class="k">not</span> self.root:
+            self.root = TreeNode(data)
+        <span class="k">else</span>:
+            self.insert_node(self.root, data)
+
+    <span class="k">def</span> insert_node(self, node: TreeNode | <span class="k">None</span>, data: Any) -&gt; <span class="k">None</span>:
+        <span class="k">if</span> data &lt; node.data:  <span class="c"># smaller values go left</span>
+            <span class="k">if</span> <span class="k">not</span> node.left:
+                node.left = TreeNode(data)
+            <span class="k">else</span>:
+                self.insert_node(node.left, data)
+        <span class="k">else</span>:  <span class="c"># bigger or equal values go right</span>
+            <span class="k">if</span> <span class="k">not</span> node.right:
+                node.right = TreeNode(data)
+            <span class="k">else</span>:
+                self.insert_node(node.right, data)
+
+    <span class="k">def</span> __repr__(self) -&gt; str:
+        <span class="c"># draw the tree sideways, root on the left</span>
+        <span class="k">return</span> <span class="s">&#x27;Empty tree&#x27;</span> <span class="k">if</span> <span class="k">not</span> self.root <span class="k">else</span> self._print_tree(self.root, <span class="s">&#x27;&#x27;</span>, <span class="k">True</span>)
+
+    <span class="k">def</span> _print_tree(self, node: TreeNode | <span class="k">None</span>, prefix: str, is_left: bool) -&gt; str:
+        <span class="k">if</span> node <span class="k">is</span> <span class="k">None</span>:
+            <span class="k">return</span> <span class="s">&#x27;&#x27;</span>
+
+        result = <span class="s">&#x27;&#x27;</span>
+        result += self._print_tree(node.right, prefix + (<span class="s">&#x27;│   &#x27;</span> <span class="k">if</span> is_left <span class="k">else</span> <span class="s">&#x27;    &#x27;</span>), <span class="k">False</span>)
+        result += prefix + (<span class="s">&#x27;└── &#x27;</span> <span class="k">if</span> is_left <span class="k">else</span> <span class="s">&#x27;┌── &#x27;</span>) + str(node.data) + <span class="s">&#x27;\n&#x27;</span>
+        result += self._print_tree(node.left, prefix + (<span class="s">&#x27;    &#x27;</span> <span class="k">if</span> is_left <span class="k">else</span> <span class="s">&#x27;│   &#x27;</span>), <span class="k">True</span>)
+
+        <span class="k">return</span> result
+</code></pre></div></section>
+<section id="ds-graph"><h3>graph</h3>
+<p>Nodes (vertices) joined by edges, usually stored as an adjacency list: each node maps to its neighbors. Grids and task dependencies are graphs too. BFS and DFS take O(V + E).</p>
+<div class="code"><button>copy</button><pre><code><span class="c"># NOTE: __repr__ needs Python 3.12+ (same quotes inside an f-string)</span>
+<span class="k">class</span> Graph:
+    <span class="k">def</span> __init__(self) -&gt; <span class="k">None</span>:
+        self.graph = {}  <span class="c"># adjacency list: vertex -&gt; neighbors</span>
+
+    <span class="k">def</span> add_vertex(self, vertex: str) -&gt; <span class="k">None</span>:
+        <span class="k">if</span> vertex <span class="k">not</span> <span class="k">in</span> self.graph:
+            self.graph[vertex] = []  <span class="c"># new vertex with no edges</span>
+
+    <span class="k">def</span> add_edge(self, a: str, b: str) -&gt; <span class="k">None</span>:
+        self.add_vertex(a)
+        self.add_vertex(b)
+        self.graph[a].append(b)  <span class="c"># undirected, so link both ways</span>
+        self.graph[b].append(a)
+
+    <span class="k">def</span> get_neighbors(self, vertex: str) -&gt; list[str]:
+        <span class="k">return</span> self.graph.get(vertex, [])  <span class="c"># empty list if the vertex is unknown</span>
+
+    <span class="k">def</span> __repr__(self) -&gt; str:
+        output = <span class="s">&#x27;&#x27;</span>
+
+        <span class="k">for</span> vertex, neighbors <span class="k">in</span> self.graph.items():
+            output += f&#x27;{vertex} - {<span class="s">&#x27; - &#x27;</span>.join(neighbors)}\n&#x27;
+
+        <span class="k">return</span> output
+</code></pre></div></section>
+<section id="ds-union-find"><h3>union find</h3>
+<p>Tracks which items are in the same group. union() merges two groups and connected() asks if two items share one. Good for connected components and finding cycles. This basic version can get slow: O(n) per call.</p>
+<div class="code"><button>copy</button><pre><code><span class="k">class</span> UnionFind:
+    <span class="k">def</span> __init__(self, n: int) -&gt; <span class="k">None</span>:
+        self.root = list(range(n))  <span class="c"># each item starts as its own group</span>
+
+    <span class="k">def</span> find(self, a: int) -&gt; int:
+        <span class="c"># follow parents up to the group leader</span>
+        <span class="k">return</span> a <span class="k">if</span> a == self.root[a] <span class="k">else</span> self.find(self.root[a])
+
+    <span class="k">def</span> union(self, a: int, b: int) -&gt; <span class="k">None</span>:
+        <span class="c"># attach one leader under the other</span>
+        self.root[self.find(a)] = self.find(b)
+
+    <span class="k">def</span> connected(self, a: int, b: int) -&gt; bool:
+        <span class="k">return</span> self.find(a) == self.find(b)  <span class="c"># same leader = same group</span>
+
+    <span class="k">def</span> __repr__(self) -&gt; str:
+        n = len(self.root)
+        lines = []
+        components = {}
+
+        <span class="k">for</span> i <span class="k">in</span> range(n):  <span class="c"># group items by leader</span>
+            root = self.find(i)
+
+            <span class="k">if</span> root <span class="k">not</span> <span class="k">in</span> components:
+                components[root] = []
+
+            components[root].append(i)
+
+        <span class="k">for</span> component <span class="k">in</span> components.values():
+            lines.append(<span class="s">&#x27; - &#x27;</span>.join(f&#x27;({node})&#x27; <span class="k">for</span> node <span class="k">in</span> component))
+
+        <span class="k">return</span> <span class="s">&#x27;\n&#x27;</span>.join(lines)
+</code></pre></div></section>
+<section id="ds-union-find-optimized"><h3>union find optimized</h3>
+<p>Union find with union by rank: the shorter tree hangs under the taller one, so each call is O(log n). Adding path compression would make it almost O(1).</p>
+<div class="code"><button>copy</button><pre><code><span class="k">class</span> UnionFind:
+    <span class="k">def</span> __init__(self, n: int) -&gt; <span class="k">None</span>:
+        self.root = list(range(n))  <span class="c"># each item starts as its own group</span>
+        self.rank = [1] * n  <span class="c"># estimated tree height</span>
+
+    <span class="k">def</span> find(self, a: int) -&gt; int:
+        <span class="c"># follow parents up to the group leader</span>
+        <span class="k">return</span> a <span class="k">if</span> a == self.root[a] <span class="k">else</span> self.find(self.root[a])
+
+    <span class="k">def</span> union(self, a: int, b: int) -&gt; <span class="k">None</span>:
+        root_a = self.find(a)
+        root_b = self.find(b)
+
+        <span class="k">if</span> root_a != root_b:  <span class="c"># only merge different groups</span>
+            <span class="k">if</span> self.rank[root_a] &lt; self.rank[root_b]:
+                <span class="c"># shorter tree goes under the taller one</span>
+                self.root[root_a] = root_b
+            <span class="k">elif</span> self.rank[root_a] &gt; self.rank[root_b]:
+                self.root[root_b] = root_a
+            <span class="k">else</span>:
+                self.root[root_b] = root_a
+                <span class="c"># equal heights: the new tree is one taller</span>
+                self.rank[root_a] += 1
+
+    <span class="k">def</span> connected(self, a: int, b: int) -&gt; bool:
+        <span class="k">return</span> self.find(a) == self.find(b)  <span class="c"># same leader = same group</span>
+
+    <span class="k">def</span> __repr__(self) -&gt; str:
+        n = len(self.root)
+        lines = []
+        components = {}
+
+        <span class="k">for</span> i <span class="k">in</span> range(n):
+            root = self.find(i)
+
+            <span class="k">if</span> root <span class="k">not</span> <span class="k">in</span> components:
+                components[root] = []
+
+            components[root].append(i)
+
+        <span class="k">for</span> component <span class="k">in</span> components.values():
+            lines.append(<span class="s">&#x27; - &#x27;</span>.join(f&#x27;({node})&#x27; <span class="k">for</span> node <span class="k">in</span> component))
+
+        <span class="k">return</span> <span class="s">&#x27;\n&#x27;</span>.join(lines)
+</code></pre></div></section>
+<section id="ds-trie"><h3>trie</h3>
+<p>A tree of characters where each path from the root spells a prefix. Insert and search take O(length of the word). Great for autocomplete and prefix questions.</p>
+<div class="code"><button>copy</button><pre><code><span class="k">class</span> TrieNode:
+    <span class="k">def</span> __init__(self) -&gt; <span class="k">None</span>:
+        self.children = {}  <span class="c"># char -&gt; child node</span>
+        self.is_word = <span class="k">False</span>  <span class="c"># True if a word ends here</span>
+
+
+<span class="k">class</span> Trie:
+    <span class="k">def</span> __init__(self) -&gt; <span class="k">None</span>:
+        self.root = TrieNode()
+
+    <span class="k">def</span> build(self, words: list[str]) -&gt; <span class="k">None</span>:
+        <span class="k">for</span> word <span class="k">in</span> words:
+            self.insert(word)  <span class="c"># add every word</span>
+
+    <span class="k">def</span> insert(self, word: str) -&gt; <span class="k">None</span>:
+        node = self.root
+
+        <span class="k">for</span> char <span class="k">in</span> word:
+            <span class="k">if</span> char <span class="k">not</span> <span class="k">in</span> node.children:
+                node.children[char] = TrieNode()  <span class="c"># create the missing letter</span>
+            node = node.children[char]
+
+        node.is_word = <span class="k">True</span>  <span class="c"># mark the end of the word</span>
+
+    <span class="k">def</span> search(self, word: str) -&gt; bool:
+        node = self.root
+
+        <span class="k">for</span> char <span class="k">in</span> word:
+            <span class="k">if</span> char <span class="k">not</span> <span class="k">in</span> node.children:
+                <span class="k">return</span> <span class="k">False</span>  <span class="c"># letter missing, so no such word</span>
+            node = node.children[char]
+
+        <span class="k">return</span> node.is_word  <span class="c"># a prefix alone is not a word</span>
+
+    <span class="k">def</span> starts_with(self, prefix: str) -&gt; bool:
+        node = self.root
+
+        <span class="k">for</span> char <span class="k">in</span> prefix:
+            <span class="k">if</span> char <span class="k">not</span> <span class="k">in</span> node.children:
+                <span class="k">return</span> <span class="k">False</span>
+            node = node.children[char]
+
+        <span class="k">return</span> <span class="k">True</span>  <span class="c"># the whole prefix exists</span>
+
+    <span class="k">def</span> collect_words(self, node: TrieNode, prefix: str) -&gt; list[str]:
+        words = []
+
+        <span class="k">if</span> node.is_word:
+            words.append(prefix)
+
+        <span class="c"># recurse into every child</span>
+        <span class="k">for</span> char, child_node <span class="k">in</span> node.children.items():
+            words.extend(self.collect_words(child_node, prefix + char))
+
+        <span class="k">return</span> words
+
+    <span class="k">def</span> __repr__(self) -&gt; str:
+        <span class="k">return</span> <span class="s">&#x27;Trie:\n&#x27;</span> + self._print_trie(self.root)
+
+    <span class="k">def</span> _print_trie(self, node: TrieNode | <span class="k">None</span>, level: int = 0, prefix: str = <span class="s">&#x27;&#x27;</span>) -&gt; str:
+        output = <span class="s">&#x27;&#x27;</span>
+        prefix_str = <span class="s">&#x27;    &#x27;</span> * level + prefix
+
+        <span class="k">if</span> <span class="k">not</span> node:
+            <span class="k">return</span> output
+
+        <span class="k">if</span> node.is_word:
+            output += prefix_str + <span class="s">&#x27; ├─ &#x27;</span> + <span class="s">&#x27;(*)&#x27;</span> + <span class="s">&#x27;\n&#x27;</span>
+
+        <span class="k">for</span> i, (char, child_node) <span class="k">in</span> enumerate(node.children.items()):
+            is_last = i == len(node.children) - 1
+            marker = <span class="s">&#x27;└─ &#x27;</span> <span class="k">if</span> is_last <span class="k">else</span> <span class="s">&#x27;├─ &#x27;</span>
+            output += prefix_str + marker + char + <span class="s">&#x27;\n&#x27;</span>
+            output += self._print_trie(child_node, level + 1, <span class="s">&#x27;    │&#x27;</span> <span class="k">if</span> <span class="k">not</span> is_last <span class="k">else</span> <span class="s">&#x27;     &#x27;</span>)
+
+        <span class="k">return</span> output
+</code></pre></div></section>
+<h2 id="sorting-algorithms">Sorting Algorithms</h2>
+<section id="sort-bubble"><h3>bubble sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Swap neighbors until sorted. O(n^2), O(n) if already sorted</span>
+<span class="k">def</span> bubble_sort(arr: list) -&gt; <span class="k">None</span>:
+    n = len(arr)
+
+    <span class="k">for</span> i <span class="k">in</span> range(n):  <span class="c"># each pass puts the biggest item at the end</span>
+        swapped = <span class="k">False</span>
+
+        <span class="k">for</span> j <span class="k">in</span> range(0, n - i - 1):
+            <span class="k">if</span> arr[j] &gt; arr[j + 1]:  <span class="c"># wrong order</span>
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swapped = <span class="k">True</span>
+
+        <span class="k">if</span> <span class="k">not</span> swapped:  <span class="c"># no swaps: already sorted</span>
+            <span class="k">break</span>
+</code></pre></div></section>
+<section id="sort-selection"><h3>selection sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Pick the smallest item and put it next. O(n^2)</span>
+<span class="k">def</span> selection_sort(arr: list) -&gt; <span class="k">None</span>:
+    n = len(arr)
+
+    <span class="k">for</span> i <span class="k">in</span> range(n):
+        min_i = i  <span class="c"># index of the smallest so far</span>
+
+        <span class="k">for</span> j <span class="k">in</span> range(i + 1, n):  <span class="c"># search the unsorted part</span>
+            <span class="k">if</span> arr[j] &lt; arr[min_i]:
+                min_i = j
+
+        <span class="k">if</span> min_i != i:
+            arr[i], arr[min_i] = arr[min_i], arr[i]  <span class="c"># swap it into place</span>
+</code></pre></div></section>
+<section id="sort-insertion"><h3>insertion sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Insert each item into the sorted left part. O(n^2)</span>
+<span class="k">def</span> insertion_sort(arr: list) -&gt; <span class="k">None</span>:
+    n = len(arr)
+
+    <span class="k">for</span> i <span class="k">in</span> range(1, n):
+        key = arr[i]  <span class="c"># item to insert</span>
+
+        <span class="k">while</span> i &gt; 0 <span class="k">and</span> key &lt; arr[i - 1]:  <span class="c"># shift bigger items right</span>
+            arr[i] = arr[i - 1]
+            i -= 1
+
+        arr[i] = key  <span class="c"># drop it into the gap</span>
+</code></pre></div></section>
+<section id="sort-shell"><h3>shell sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Insertion sort over shrinking gaps</span>
+<span class="k">def</span> shell_sort(arr: list) -&gt; <span class="k">None</span>:
+    n = len(arr)
+    gaps = [701, 301, 132, 57, 23, 10, 4, 1]  <span class="c"># known good gap sequence</span>
+
+    <span class="k">for</span> gap <span class="k">in</span> gaps:
+        <span class="k">for</span> i <span class="k">in</span> range(gap, n):
+            tmp = arr[i]  <span class="c"># item to insert</span>
+            j = i
+
+            <span class="c"># shift bigger items by one gap</span>
+            <span class="k">while</span> j &gt;= gap <span class="k">and</span> arr[j - gap] &gt; tmp:
+                arr[j] = arr[j - gap]
+                j -= gap
+
+            <span class="k">if</span> j != i:
+                arr[j] = tmp  <span class="c"># drop it into place</span>
+</code></pre></div></section>
+<section id="sort-merge"><h3>merge sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Split in half, sort each half, merge. O(n log n)</span>
+<span class="k">def</span> merge_sort(arr: list) -&gt; list:
+    n = len(arr)
+
+    <span class="k">if</span> n &lt;= 1:  <span class="c"># 0 or 1 item is already sorted</span>
+        <span class="k">return</span> arr
+
+    mid = n // 2  <span class="c"># middle index</span>
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    <span class="k">return</span> merge(left, right)
+
+<span class="k">def</span> merge(left: list, right: list) -&gt; list:
+    output = []
+    i = j = 0
+
+    <span class="k">while</span> i &lt; len(left) <span class="k">and</span> j &lt; len(right):
+        <span class="k">if</span> left[i] &lt;= right[j]:  <span class="c"># take the smaller front item</span>
+            output.append(left[i])
+            i += 1
+        <span class="k">else</span>:
+            output.append(right[j])
+            j += 1
+
+    output.extend(left[i:])  <span class="c"># add whatever is left</span>
+    output.extend(right[j:])
+
+    <span class="k">return</span> output
+</code></pre></div></section>
+<section id="sort-quick"><h3>quick sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Split around a pivot. O(n log n) average, O(n^2) worst</span>
+<span class="k">def</span> quick_sort(arr: list) -&gt; list:
+    n = len(arr)
+
+    <span class="k">if</span> n &lt;= 1:  <span class="c"># 0 or 1 item is already sorted</span>
+        <span class="k">return</span> arr
+
+    pivot = arr[n // 2]  <span class="c"># middle item as the pivot</span>
+    left = [x <span class="k">for</span> x <span class="k">in</span> arr <span class="k">if</span> x &lt; pivot]  <span class="c"># smaller than the pivot</span>
+    <span class="c"># FIXED: keep every copy of the pivot (the source lost duplicates)</span>
+    mid = [x <span class="k">for</span> x <span class="k">in</span> arr <span class="k">if</span> x == pivot]
+    right = [x <span class="k">for</span> x <span class="k">in</span> arr <span class="k">if</span> x &gt; pivot]  <span class="c"># bigger than the pivot</span>
+
+    <span class="c"># sort both sides and join them</span>
+    <span class="k">return</span> quick_sort(left) + mid + quick_sort(right)
+</code></pre></div></section>
+<section id="sort-tim"><h3>timsort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Insertion sort small runs, then merge them (idea behind sorted())</span>
+<span class="c"># NOTE: simplified. merge() uses pop(0), which is slow on big lists</span>
+<span class="k">def</span> tim_sort(arr: list) -&gt; list:
+    n = len(arr)
+    min_run = 32  <span class="c"># run size</span>
+
+    <span class="k">for</span> start <span class="k">in</span> range(0, n, min_run):  <span class="c"># step 1: sort each run</span>
+        end = min(start + min_run - 1, n - 1)
+        insertion_sort(arr, start, end)
+
+    size = min_run
+
+    <span class="k">while</span> size &lt; n:  <span class="c"># step 2: merge runs, doubling the size</span>
+        <span class="k">for</span> left <span class="k">in</span> range(0, n, 2 * size):
+            mid = min(n - 1, left + size - 1)
+            right = min((left + 2 * size - 1), (n - 1))
+            arr[left : right + 1] = merge(arr[left : mid + 1], arr[mid + 1 : right + 1])
+        size *= 2
+
+    <span class="k">return</span> arr
+
+<span class="k">def</span> insertion_sort(arr: list, left: int, right: int) -&gt; <span class="k">None</span>:
+    <span class="k">for</span> i <span class="k">in</span> range(left + 1, right + 1):
+        key = arr[i]
+
+        <span class="c"># FIXED: was i &gt; 0, which gave wrong results on 64+ items</span>
+        <span class="k">while</span> i &gt; left <span class="k">and</span> key &lt; arr[i - 1]:
+            arr[i] = arr[i - 1]
+            i -= 1
+
+        arr[i] = key
+
+<span class="k">def</span> merge_sort(arr: list) -&gt; list:  <span class="c"># not used by tim_sort, kept from merge sort</span>
+    n = len(arr)
+
+    <span class="k">if</span> n &lt;= 1:
+        <span class="k">return</span> arr
+
+    mid = n // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    <span class="k">return</span> merge(left, right)
+
+<span class="k">def</span> merge(left: list, right: list) -&gt; list:
+    output = []
+
+    <span class="k">while</span> left <span class="k">and</span> right:
+        <span class="c"># smaller front item</span>
+        min_num = left.pop(0) <span class="k">if</span> left[0] &lt;= right[0] <span class="k">else</span> right.pop(0)
+        output.append(min_num)
+
+    output.extend(left)
+    output.extend(right)
+
+    <span class="k">return</span> output
+</code></pre></div></section>
+<section id="sort-heap"><h3>heap sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Build a max-heap, then pull out the max repeatedly. O(n log n)</span>
+<span class="k">def</span> heap_sort(arr: list) -&gt; list:
+    n = len(arr)
+
+    <span class="k">for</span> i <span class="k">in</span> range(n // 2 - 1, -1, -1):  <span class="c"># build the heap bottom-up</span>
+        heapify(arr, n, i)
+    <span class="k">for</span> i <span class="k">in</span> range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]  <span class="c"># move the current max to the end</span>
+        heapify(arr, i, 0)  <span class="c"># repair the smaller heap</span>
+
+    <span class="k">return</span> arr
+
+<span class="k">def</span> heapify(arr: list, n: int, i: int) -&gt; <span class="k">None</span>:
+    largest = i
+    left = 2 * i + 1  <span class="c"># left child</span>
+    right = 2 * i + 2  <span class="c"># right child</span>
+
+    <span class="k">if</span> left &lt; n <span class="k">and</span> arr[left] &gt; arr[largest]:
+        largest = left
+    <span class="k">if</span> right &lt; n <span class="k">and</span> arr[right] &gt; arr[largest]:
+        largest = right
+    <span class="k">if</span> largest != i:  <span class="c"># a child was bigger: swap and keep sifting down</span>
+        arr[i], arr[largest] = arr[largest], arr[i]
+        heapify(arr, n, largest)
+</code></pre></div></section>
+<section id="sort-counting"><h3>counting sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Count each integer value. O(n + k), k = range of values</span>
+<span class="k">def</span> counting_sort(arr: list) -&gt; list:
+    max_num = max(arr)
+    min_num = min(arr)
+    <span class="c"># how many different values are possible</span>
+    count_range = max_num - min_num + 1
+    count = [0] * count_range
+    output = [0] * len(arr)
+
+    <span class="k">for</span> num <span class="k">in</span> arr:
+        count[num - min_num] += 1  <span class="c"># count each value</span>
+
+    <span class="k">for</span> i <span class="k">in</span> range(1, count_range):
+        count[i] += count[i - 1]  <span class="c"># running total = final positions</span>
+
+    <span class="k">for</span> num <span class="k">in</span> arr[::-1]:  <span class="c"># go backwards to keep equal items in order (stable)</span>
+        output[count[num - min_num] - 1] = num
+        count[num - min_num] -= 1
+
+    <span class="k">return</span> output
+</code></pre></div></section>
+<section id="sort-bucket"><h3>bucket sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Spread numbers into buckets, sort each one. O(n + k) average</span>
+<span class="k">def</span> bucket_sort(arr: list) -&gt; list:
+    num_buckets = 10
+    min_num = min(arr)
+    max_num = max(arr)
+    <span class="c"># range covered by one bucket</span>
+    <span class="c"># FIXED: &quot;or 1&quot; avoids dividing by zero when all values are equal</span>
+    bucket_size = (max_num - min_num) / num_buckets <span class="k">or</span> 1
+    buckets = [[] <span class="k">for</span> _ <span class="k">in</span> range(num_buckets)]
+
+    <span class="k">for</span> num <span class="k">in</span> arr:
+        <span class="c"># which bucket num belongs to</span>
+        index = min(int((num - min_num) / bucket_size), num_buckets - 1)
+        buckets[index].append(num)
+
+    <span class="c"># sort each bucket and join them</span>
+    <span class="k">return</span> [num <span class="k">for</span> bucket <span class="k">in</span> buckets <span class="k">for</span> num <span class="k">in</span> sorted(bucket)]
+</code></pre></div></section>
+<section id="sort-radix"><h3>radix sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Sort digit by digit. Non-negative integers only. O(n * digits)</span>
+<span class="k">def</span> radix_sort(arr: list) -&gt; <span class="k">None</span>:
+    max_val = max(arr)
+    exp = 1  <span class="c"># 1s, then 10s, then 100s...</span>
+
+    <span class="k">while</span> max_val // exp &gt; 0:  <span class="c"># while there are digits left</span>
+        counting_sort(arr, exp)
+        exp *= 10
+
+<span class="k">def</span> counting_sort(arr: list, exp: int) -&gt; <span class="k">None</span>:
+    n = len(arr)
+    output = [0] * n
+    count = [0] * 10
+
+    <span class="k">for</span> i <span class="k">in</span> range(n):
+        idx = arr[i] // exp
+        count[idx % 10] += 1  <span class="c"># count this digit</span>
+
+    <span class="k">for</span> i <span class="k">in</span> range(1, 10):
+        count[i] += count[i - 1]  <span class="c"># running total = final positions</span>
+
+    i = n - 1
+
+    <span class="k">while</span> i &gt;= 0:  <span class="c"># backwards keeps it stable</span>
+        idx = arr[i] // exp
+        output[count[idx % 10] - 1] = arr[i]
+        count[idx % 10] -= 1
+        i -= 1
+
+    <span class="k">for</span> i <span class="k">in</span> range(n):
+        arr[i] = output[i]  <span class="c"># copy back into arr</span>
+</code></pre></div></section>
+<section id="sort-cube"><h3>cubesort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Simulates parallel sorting on a hypercube. For illustration only</span>
+<span class="c"># WARNING: this code (from the source site) does NOT sort correctly and</span>
+<span class="c"># can lose items. Read it for the idea only, do not use it.</span>
+<span class="k">def</span> cube_sort(arr: list, processors: int) -&gt; <span class="k">None</span>:
+    n = len(arr)
+    subarrays = []
+    subarray_size = n // processors  <span class="c"># items per processor</span>
+
+    <span class="k">for</span> i <span class="k">in</span> range(processors):
+        subarray = arr[i * subarray_size : (i + 1) * subarray_size]
+        subarrays.append(subarray)
+
+    <span class="k">for</span> subarray <span class="k">in</span> subarrays:
+        subarray.sort()  <span class="c"># each processor sorts its own part</span>
+
+    <span class="c"># one round per cube dimension</span>
+    <span class="k">for</span> dimension <span class="k">in</span> range(processors.bit_length() - 1):
+        <span class="k">for</span> i <span class="k">in</span> range(processors):
+            partner = i ^ (1 &lt;&lt; dimension)  <span class="c"># neighbor along this dimension</span>
+            <span class="k">if</span> i &lt; partner:
+                merged = subarrays[i] + subarrays[partner]
+            <span class="k">else</span>:
+                merged = subarrays[partner] + subarrays[i]
+            merged.sort()  <span class="c"># merge both parts</span>
+            subarrays[i] = merged[:subarray_size]  <span class="c"># smaller half stays low</span>
+            subarrays[partner] = merged[subarray_size:]  <span class="c"># bigger half goes high</span>
+
+    <span class="c"># join everything back</span>
+    arr[:] = [num <span class="k">for</span> subarray <span class="k">in</span> subarrays <span class="k">for</span> num <span class="k">in</span> subarray]
+</code></pre></div></section>
+<section id="sort-bogo"><h3>bogo sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Joke sort: shuffle until sorted. O(n * n!) on average</span>
+<span class="k">import</span> random
+
+
+<span class="k">def</span> bogo_sort(arr: list) -&gt; <span class="k">None</span>:
+    target = sorted(arr)  <span class="c"># what sorted looks like</span>
+
+    <span class="k">while</span> arr != target:
+        random.shuffle(arr)  <span class="c"># try a random order</span>
+</code></pre></div></section>
+<section id="sort-pancake"><h3>pancake sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Sort using only prefix flips. O(n^2)</span>
+<span class="k">def</span> pancake_sort(arr: list) -&gt; <span class="k">None</span>:
+    n = len(arr)
+
+    <span class="c"># place the biggest item first, then shrink</span>
+    <span class="k">for</span> size <span class="k">in</span> reversed(range(2, n + 1)):
+        max_idx = find_max_index(arr, size)
+
+        <span class="k">if</span> max_idx != size - 1:  <span class="c"># not in place yet</span>
+            flip(arr, max_idx)  <span class="c"># flip the max to the front</span>
+            flip(arr, size - 1)  <span class="c"># flip it to the end</span>
+
+<span class="k">def</span> flip(arr: list, i: int) -&gt; <span class="k">None</span>:
+    left = 0
+
+    <span class="k">while</span> left &lt; i:  <span class="c"># reverse arr[0..i]</span>
+        arr[left], arr[i] = arr[i], arr[left]
+        left += 1
+        i -= 1
+
+<span class="k">def</span> find_max_index(arr: list, n: int) -&gt; int:
+    max_idx = 0
+
+    <span class="k">for</span> i <span class="k">in</span> range(n):
+        <span class="k">if</span> arr[i] &gt; arr[max_idx]:  <span class="c"># found a bigger item</span>
+            max_idx = i
+
+    <span class="k">return</span> max_idx
+</code></pre></div></section>
+<section id="sort-sleep"><h3>sleep sort</h3>
+<div class="code"><button>copy</button><pre><code><span class="c"># Joke sort: each thread sleeps for its number, then appends it</span>
+<span class="c"># NOTE: non-negative numbers only, timing can make it wrong</span>
+<span class="k">from</span> threading <span class="k">import</span> Thread
+<span class="k">from</span> time <span class="k">import</span> sleep
+
+
+<span class="k">def</span> sleep_sort(arr: list ) -&gt; list:
+    sorted_arr = []
+    threads = []
+
+    <span class="k">for</span> num <span class="k">in</span> arr:  <span class="c"># one thread per number</span>
+        thread = Thread(target=snorlax, args=(num, sorted_arr))
+        threads.append(thread)
+
+    <span class="k">for</span> thread <span class="k">in</span> threads:
+        thread.start( )  <span class="c"># start them all</span>
+
+    <span class="k">for</span> thread <span class="k">in</span> threads:
+        thread.join()  <span class="c"># wait for them all</span>
+
+    <span class="k">return</span> sorted_arr
+
+<span class="k">def</span> snorlax(num: float, arr: list) -&gt; <span class="k">None</span>:
+    sleep(num / 1000.0)  <span class="c"># bigger number = longer sleep</span>
+    arr.append(num)
+</code></pre></div></section>
+<footer>Content from <a href="https://github.com/jwl-7/leetcode-cheatsheet">jwl-7/leetcode-cheatsheet</a>
+(MIT License, © 2026 Jonathan Lusk), with extra comments and a few fixes.</footer>
+</main>
+<script>
+document.addEventListener('click', event => {
+  if (event.target.tagName !== 'BUTTON') return;
+  const button = event.target;
+  navigator.clipboard.writeText(button.nextElementSibling.textContent).then(() => {
+    button.textContent = 'copied';
+    setTimeout(() => button.textContent = 'copy', 1000);
+  });
+});
+</script>
+</body>
+</html>

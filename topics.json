@@ -1,0 +1,426 @@
+[
+ {
+  "name": "Big O",
+  "topics": []
+ },
+ {
+  "name": "Array",
+  "topics": [
+   {
+    "id": "array-two-pointers-one-input",
+    "title": "two pointers: one input, opposite ends",
+    "file": "code/array/two_pointers_one_input.py"
+   },
+   {
+    "id": "array-two-pointers-two-inputs",
+    "title": "two pointers: two inputs, exhaust both",
+    "file": "code/array/two_pointers_two_inputs.py"
+   },
+   {
+    "id": "array-sliding-window",
+    "title": "sliding window",
+    "file": "code/array/sliding_window.py"
+   },
+   {
+    "id": "array-prefix-sum",
+    "title": "prefix sum",
+    "file": "code/array/prefix_sum.py"
+   },
+   {
+    "id": "array-string-building",
+    "title": "efficient string building",
+    "file": "code/array/string_building.py"
+   }
+  ]
+ },
+ {
+  "name": "Hash Map",
+  "topics": [
+   {
+    "id": "hashmap-find-number-of-subarrays",
+    "title": "find number of subarrays that fit an exact criteria",
+    "file": "code/hash_map/find_number_of_subarrays.py"
+   },
+   {
+    "id": "hashmap-sliding-window",
+    "title": "sliding window",
+    "file": "code/hash_map/sliding_window.py"
+   }
+  ]
+ },
+ {
+  "name": "Linked List",
+  "topics": [
+   {
+    "id": "linkedlist-fast-and-slow-pointer",
+    "title": "fast and slow pointer",
+    "file": "code/linked_list/fast_and_slow_pointer.py"
+   },
+   {
+    "id": "linkedlist-reverse",
+    "title": "reverse linked list",
+    "file": "code/linked_list/reverse_linked_list.py"
+   }
+  ]
+ },
+ {
+  "name": "Stack",
+  "topics": [
+   {
+    "id": "stack-monotonic-increasing",
+    "title": "monotonic increasing stack",
+    "file": "code/stack/monotonic_increasing.py"
+   },
+   {
+    "id": "stack-monotonic-decreasing",
+    "title": "monotonic decreasing stack",
+    "file": "code/stack/monotonic_decreasing.py"
+   }
+  ]
+ },
+ {
+  "name": "Binary Tree",
+  "topics": [
+   {
+    "id": "tree-dfs-recursive",
+    "title": "DFS (recursive)",
+    "file": "code/binary_tree/dfs_recursive.py"
+   },
+   {
+    "id": "tree-dfs-iterative",
+    "title": "DFS (iterative)",
+    "file": "code/binary_tree/dfs_iterative.py"
+   },
+   {
+    "id": "tree-bfs",
+    "title": "BFS",
+    "file": "code/binary_tree/bfs.py"
+   }
+  ]
+ },
+ {
+  "name": "Graph",
+  "topics": [
+   {
+    "id": "graph-dfs-recursive",
+    "title": "DFS (recursive)",
+    "file": "code/graph/dfs_recursive.py"
+   },
+   {
+    "id": "graph-dfs-iterative",
+    "title": "DFS (iterative)",
+    "file": "code/graph/dfs_iterative.py"
+   },
+   {
+    "id": "graph-bfs",
+    "title": "BFS",
+    "file": "code/graph/bfs.py"
+   },
+   {
+    "id": "graph-dijkstra",
+    "title": "Dijkstra (shortest path)",
+    "file": "code/graph/dijkstra.py"
+   },
+   {
+    "id": "graph-bellman-ford",
+    "title": "Bellman-Ford (shortest path)",
+    "file": "code/graph/bellman_ford.py"
+   },
+   {
+    "id": "graph-kahn",
+    "title": "Kahn (topological sort)",
+    "file": "code/graph/kahn.py"
+   },
+   {
+    "id": "graph-kruskal",
+    "title": "Kruskal (mst)",
+    "file": "code/graph/kruskal.py"
+   },
+   {
+    "id": "graph-prim",
+    "title": "Prim (mst)",
+    "file": "code/graph/prim.py"
+   }
+  ]
+ },
+ {
+  "name": "Heap",
+  "topics": [
+   {
+    "id": "heap-find-top-k-elements",
+    "title": "find top k elements",
+    "file": "code/heap/find_top_k_elements.py"
+   }
+  ]
+ },
+ {
+  "name": "Binary Search",
+  "topics": [
+   {
+    "id": "binarysearch-binary-search",
+    "title": "binary search",
+    "file": "code/binary_search/binary_search.py"
+   },
+   {
+    "id": "binarysearch-duplicate-elements-left-insertion",
+    "title": "duplicate elements, left-most insertion point",
+    "file": "code/binary_search/duplicate_elements_left_insertion.py"
+   },
+   {
+    "id": "binarysearch-duplicate-elements-right-insertion",
+    "title": "duplicate elements, right-most insertion point",
+    "file": "code/binary_search/duplicate_elements_right_insertion.py"
+   },
+   {
+    "id": "binarysearch-greedy-minimum",
+    "title": "greedy (minimum)",
+    "file": "code/binary_search/greedy_minimum.py"
+   },
+   {
+    "id": "binarysearch-greedy-maximum",
+    "title": "greedy (maximum)",
+    "file": "code/binary_search/greedy_maximum.py"
+   }
+  ]
+ },
+ {
+  "name": "Backtracking",
+  "topics": [
+   {
+    "id": "backtracking-backtracking",
+    "title": "backtracking",
+    "file": "code/backtracking/backtracking.py"
+   }
+  ]
+ },
+ {
+  "name": "Dynamic Programming",
+  "topics": [
+   {
+    "id": "dp-top-down",
+    "title": "DP top-down",
+    "file": "code/dynamic_programming/top_down.py"
+   },
+   {
+    "id": "dp-bottom-up",
+    "title": "DP bottom-up",
+    "file": "code/dynamic_programming/bottom_up.py"
+   },
+   {
+    "id": "dp-kadane",
+    "title": "Kadane (max-sum subarray)",
+    "file": "code/dynamic_programming/kadane.py"
+   }
+  ]
+ },
+ {
+  "name": "Bit Manipulation",
+  "topics": [
+   {
+    "id": "bitmanipulation-test-kth-bit",
+    "title": "test kth-bit",
+    "file": "code/bit_manipulation/test_kth_bit.py"
+   },
+   {
+    "id": "bitmanipulation-set-kth-bit",
+    "title": "set kth bit",
+    "file": "code/bit_manipulation/set_kth_bit.py"
+   },
+   {
+    "id": "bitmanipulation-clear-kth-bit",
+    "title": "clear kth bit",
+    "file": "code/bit_manipulation/clear_kth_bit.py"
+   },
+   {
+    "id": "bitmanipulation-toggle-kth-bit",
+    "title": "toggle kth bit",
+    "file": "code/bit_manipulation/toggle_kth_bit.py"
+   },
+   {
+    "id": "bitmanipulation-get-rightmost-bit",
+    "title": "get rightmost bit",
+    "file": "code/bit_manipulation/get_rightmost_bit.py"
+   },
+   {
+    "id": "bitmanipulation-count-set-bits",
+    "title": "count set bits",
+    "file": "code/bit_manipulation/count_set_bits.py"
+   },
+   {
+    "id": "bitmanipulation-multiply-power-of-two",
+    "title": "multiply by 2^k",
+    "file": "code/bit_manipulation/multiply_power_of_two.py"
+   },
+   {
+    "id": "bitmanipulation-divide-power-of-two",
+    "title": "divide by 2^k",
+    "file": "code/bit_manipulation/divide_power_of_two.py"
+   },
+   {
+    "id": "bitmanipulation-check-power-of-two",
+    "title": "check if number is power of 2",
+    "file": "code/bit_manipulation/check_power_of_two.py"
+   },
+   {
+    "id": "bitmanipulation-swap-variables",
+    "title": "swap two variables",
+    "file": "code/bit_manipulation/swap_variables.py"
+   }
+  ]
+ },
+ {
+  "name": "Matrix",
+  "topics": [
+   {
+    "id": "matrix-create-copy",
+    "title": "create / copy",
+    "file": "code/matrix/create_copy.py"
+   },
+   {
+    "id": "matrix-diagonals",
+    "title": "diagonals / anti-diagonals",
+    "file": "code/matrix/diagonals.py"
+   },
+   {
+    "id": "matrix-rotate-transpose",
+    "title": "rotate / transpose",
+    "file": "code/matrix/rotate_transpose.py"
+   }
+  ]
+ },
+ {
+  "name": "Data Structures",
+  "topics": [
+   {
+    "id": "ds-array",
+    "title": "array",
+    "file": "code/data_structures/array.py"
+   },
+   {
+    "id": "ds-hash-map",
+    "title": "hash map",
+    "file": "code/data_structures/hash_map.py"
+   },
+   {
+    "id": "ds-linked-list",
+    "title": "linked list",
+    "file": "code/data_structures/linked_list.py"
+   },
+   {
+    "id": "ds-doubly-linked-list",
+    "title": "doubly linked list",
+    "file": "code/data_structures/doubly_linked_list.py"
+   },
+   {
+    "id": "ds-binary-tree",
+    "title": "binary tree",
+    "file": "code/data_structures/binary_tree.py"
+   },
+   {
+    "id": "ds-binary-search-tree",
+    "title": "binary search tree",
+    "file": "code/data_structures/binary_search_tree.py"
+   },
+   {
+    "id": "ds-graph",
+    "title": "graph",
+    "file": "code/data_structures/graph.py"
+   },
+   {
+    "id": "ds-union-find",
+    "title": "union find",
+    "file": "code/data_structures/union_find.py"
+   },
+   {
+    "id": "ds-union-find-optimized",
+    "title": "union find optimized",
+    "file": "code/data_structures/union_find_optimized.py"
+   },
+   {
+    "id": "ds-trie",
+    "title": "trie",
+    "file": "code/data_structures/trie.py"
+   }
+  ]
+ },
+ {
+  "name": "Sorting Algorithms",
+  "topics": [
+   {
+    "id": "sort-bubble",
+    "title": "bubble sort",
+    "file": "code/sorting_algorithms/bubble_sort.py"
+   },
+   {
+    "id": "sort-selection",
+    "title": "selection sort",
+    "file": "code/sorting_algorithms/selection_sort.py"
+   },
+   {
+    "id": "sort-insertion",
+    "title": "insertion sort",
+    "file": "code/sorting_algorithms/insertion_sort.py"
+   },
+   {
+    "id": "sort-shell",
+    "title": "shell sort",
+    "file": "code/sorting_algorithms/shell_sort.py"
+   },
+   {
+    "id": "sort-merge",
+    "title": "merge sort",
+    "file": "code/sorting_algorithms/merge_sort.py"
+   },
+   {
+    "id": "sort-quick",
+    "title": "quick sort",
+    "file": "code/sorting_algorithms/quick_sort.py"
+   },
+   {
+    "id": "sort-tim",
+    "title": "timsort",
+    "file": "code/sorting_algorithms/tim_sort.py"
+   },
+   {
+    "id": "sort-heap",
+    "title": "heap sort",
+    "file": "code/sorting_algorithms/heap_sort.py"
+   },
+   {
+    "id": "sort-counting",
+    "title": "counting sort",
+    "file": "code/sorting_algorithms/counting_sort.py"
+   },
+   {
+    "id": "sort-bucket",
+    "title": "bucket sort",
+    "file": "code/sorting_algorithms/bucket_sort.py"
+   },
+   {
+    "id": "sort-radix",
+    "title": "radix sort",
+    "file": "code/sorting_algorithms/radix_sort.py"
+   },
+   {
+    "id": "sort-cube",
+    "title": "cubesort",
+    "file": "code/sorting_algorithms/cube_sort.py"
+   },
+   {
+    "id": "sort-bogo",
+    "title": "bogo sort",
+    "file": "code/sorting_algorithms/bogo_sort.py"
+   },
+   {
+    "id": "sort-pancake",
+    "title": "pancake sort",
+    "file": "code/sorting_algorithms/pancake_sort.py"
+   },
+   {
+    "id": "sort-sleep",
+    "title": "sleep sort",
+    "file": "code/sorting_algorithms/sleep_sort.py"
+   }
+  ]
+ }
+]

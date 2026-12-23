@@ -1,0 +1,330 @@
+<section id="bigo-chart"><h3>Big-O Complexity Chart</h3>
+<svg viewBox="0 0 800 500">
+<path d="M50 450 L 50 0 L 800 0 L 800 450 Z" fill="rgba(255, 77, 77, 0.7)"/>
+<path d="M50 450 L 800 0 L 800 450 Z" fill="rgba(255, 161, 22, 0.7)"/>
+<path d="M50 450 L 800 450 L 800 330 Z" fill="rgba(255, 216, 102, 0.7)"/>
+<path d="M50 450 L 800 450 L 800 410 Z" fill="rgba(169, 220, 118, 0.7)"/>
+<path d="M50 450 L 800 450 L 800 440 Z" fill="rgba(63, 200, 111, 0.7)"/>
+<path d="M50 0 L 50 450 L 800 450" fill="transparent" stroke="black" stroke-width="2"/>
+<path d="M50 448 L 800 448" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="700" y="438" fill="black">O(log n), O(1)</text>
+<path d="M50 450 L 800 400" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="760" y="390" fill="black">O(n)</text>
+<path d="M50 450 Q 400 350, 800 150" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="630" y="190" fill="black">O(n log n)</text>
+<path d="M50 450 Q 180 380, 250 0" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="260" y="30" fill="black">O(n^2)</text>
+<path d="M50 450 C 100 430, 120 350, 120 0" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="125" y="20" fill="black">O(2^n)</text>
+<path d="M50 450 C 80 450, 80 350, 80 0" fill="transparent" stroke="black" stroke-width="2"/>
+<text x="80" y="20" fill="black">O(n!)</text>
+<text font-size="20" x="0" y="0" transform="translate(30 230) rotate(-90)" fill="black">Operations</text>
+<text font-size="20" x="0" y="0" transform="translate(420 470)" fill="black">Elements</text>
+</svg>
+</section>
+<section id="bigo-data-structure-operations-table"><h3>Data Structure Operations</h3><div class="table">
+<table>
+<tbody>
+<tr>
+<th>Data Structure</th>
+<th colspan="8">Time Complexity</th>
+<th>Space Complexity</th>
+</tr>
+<tr>
+<th></th>
+<th colspan="4">Average</th>
+<th colspan="4">Worst</th>
+<th>Worst</th>
+</tr>
+<tr>
+<th></th>
+<th>Access</th>
+<th>Search</th>
+<th>Insertion</th>
+<th>Deletion</th>
+<th>Access</th>
+<th>Search</th>
+<th>Insertion</th>
+<th>Deletion</th>
+<th></th>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Array_data_structure" target="_blank">Array</a></td>
+<td class="green">Θ(1)</td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="green">O(1)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Stack_(abstract_data_type)" target="_blank">Stack</a></td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="green">O(1)</td>
+<td class="green">O(1)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Queue_(abstract_data_type)" target="_blank">Queue</a></td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="green">O(1)</td>
+<td class="green">O(1)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Singly_linked_list#Singly_linked_lists" target="_blank">Singly-Linked List</a></td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="green">O(1)</td>
+<td class="green">O(1)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Doubly_linked_list" target="_blank">Doubly-Linked List</a></td>
+<td class="yellow">Θ(n)</td>
+<td class="yellow">Θ(n)</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="green">O(1)</td>
+<td class="green">O(1)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Skip_list" target="_blank">Skip List</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="orange">O(n log(n))</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Hash_table" target="_blank">Hash Table</a></td>
+<td class="gray">N/A</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="green">Θ(1)</td>
+<td class="gray">N/A</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Binary_search_tree" target="_blank">Binary Search Tree</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Cartesian_tree" target="_blank">Cartesian Tree</a></td>
+<td class="gray">N/A</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="gray">N/A</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/B_tree" target="_blank">B-Tree</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Red-black_tree" target="_blank">Red-Black Tree</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Splay_tree" target="_blank">Splay Tree</a></td>
+<td class="gray">N/A</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="gray">N/A</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/AVL_tree" target="_blank">AVL Tree</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="oliveGreen">O(log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/K-d_tree" target="_blank">KD Tree</a></td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="oliveGreen">Θ(log(n))</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+<td class="yellow">O(n)</td>
+</tr>
+</tbody>
+</table>
+</div></section>
+<section id="bigo-sorting-algorithms-table"><h3>Array Sorting Algorithms</h3><div class="table">
+<table>
+<tbody>
+<tr>
+<th>Algorithm</th>
+<th colspan="3">Time Complexity</th>
+<th>Space Complexity</th>
+</tr>
+<tr>
+<th></th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Worst</th>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Quicksort" target="_blank">Quicksort</a></td>
+<td class="orange">Ω(n log(n))</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="red">O(n^2)</td>
+<td class="oliveGreen">O(log(n))</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Merge_sort" target="_blank">Mergesort</a></td>
+<td class="orange">Ω(n log(n))</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="orange">O(n log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Timsort" target="_blank">Timsort</a></td>
+<td class="yellow">Ω(n)</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="orange">O(n log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Heapsort" target="_blank">Heapsort</a></td>
+<td class="orange">Ω(n log(n))</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="orange">O(n log(n))</td>
+<td class="green">O(1)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Bubble_sort" target="_blank">Bubble Sort</a></td>
+<td class="yellow">Ω(n)</td>
+<td class="red">Θ(n^2)</td>
+<td class="red">O(n^2)</td>
+<td class="green">O(1)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Insertion_sort" target="_blank">Insertion Sort</a></td>
+<td class="yellow">Ω(n)</td>
+<td class="red">Θ(n^2)</td>
+<td class="red">O(n^2)</td>
+<td class="green">O(1)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Selection_sort" target="_blank">Selection Sort</a></td>
+<td class="red">Ω(n^2)</td>
+<td class="red">Θ(n^2)</td>
+<td class="red">O(n^2)</td>
+<td class="green">O(1)</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Tree_sort" target="_blank">Tree Sort</a></td>
+<td class="orange">Ω(n log(n))</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="red">O(n^2)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Shellsort" target="_blank">Shell Sort</a></td>
+<td class="orange">Ω(n log(n))</td>
+<td class="red">Θ(n(log(n))^2)</td>
+<td class="red">O(n(log(n))^2)</td>
+<td class="green">O(1)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Bucket_sort" target="_blank">Bucket Sort</a></td>
+<td class="green">Ω(n+k)</td>
+<td class="green">Θ(n+k)</td>
+<td class="red">O(n^2)</td>
+<td class="yellow">O(n)</td>
+</tr>
+<tr>
+<td><a href="http://en.wikipedia.org/wiki/Radix_sort" target="_blank">Radix Sort</a></td>
+<td class="green">Ω(nk)</td>
+<td class="green">Θ(nk)</td>
+<td class="green">O(nk)</td>
+<td class="yellow">O(n+k)</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Counting_sort">Counting Sort</a></td>
+<td class="green">Ω(n+k)</td>
+<td class="green">Θ(n+k)</td>
+<td class="green">O(n+k)</td>
+<td class="yellow">O(k)</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Cubesort" target="_blank">Cubesort</a></td>
+<td class="yellow">Ω(n)</td>
+<td class="orange">Θ(n log(n))</td>
+<td class="orange">O(n log(n))</td>
+<td class="yellow">O(n)</td>
+</tr>
+</tbody>
+</table>
+</div></section>
