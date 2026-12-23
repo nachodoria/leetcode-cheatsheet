@@ -12,6 +12,12 @@ Snippets are in `code/`. After changing one, rebuild the page (Python 3.12+):
 python3 build.py
 ```
 
+Commit, then push. GitHub Pages serves the `gh-pages` branch, so push to both:
+
+```bash
+git push origin main main:gh-pages
+```
+
 ## Credit
 
 Content from [jwl-7/leetcode-cheatsheet](https://github.com/jwl-7/leetcode-cheatsheet),
