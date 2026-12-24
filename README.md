@@ -26,7 +26,8 @@ comments and short data structure explanations.
 
 The Patterns tab is a short summary, in other words, of
 [LeetCode was HARD until I Learned these 15 Patterns](https://blog.algomaster.io/p/15-leetcode-patterns)
-by Ashish Pratap Singh.
+by Ashish Pratap Singh. Its exercises are picked from the
+[NeetCode 150](https://neetcode.io/practice/practice/neetcode150).
 
 ## Fixes to the original code
 

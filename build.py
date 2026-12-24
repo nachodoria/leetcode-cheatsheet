@@ -99,6 +99,18 @@ def build_cheatsheet():
                nav, main, CHEATSHEET_CREDIT)
 
 
+PREMIUM = {252, 253, 286}  # these need LeetCode Premium
+
+
+def problem_link(problem):
+    """[number, title, url slug, optional label] -> a link to LeetCode."""
+    num, title, path, *label = problem
+    prefix = f"{label[0]}: " if label else ""
+    premium = ", Premium" if num in PREMIUM else ""
+    return (f'{prefix}<a href="https://leetcode.com/problems/{path}/description/">'
+            f'{html.escape(title)}</a> (#{num}{premium})')
+
+
 def build_patterns():
     patterns = json.loads((ROOT / "patterns.json").read_text(encoding="utf-8"))
     topics = json.loads((ROOT / "topics.json").read_text(encoding="utf-8"))
@@ -114,19 +126,17 @@ def build_patterns():
         if "more" in pattern:
             label, url = pattern["more"]
             main.append(f'<p>More: <a href="{url}">{html.escape(label)}</a></p>')
-        main.append(f'<p><b>Example:</b> <code>{html.escape(pattern["example"])}</code></p>')
         main.append("<ol>" + "".join(f"<li>{html.escape(step)}</li>" for step in pattern["how"]) + "</ol>")
-        main.append("<p><b>Practice:</b></p><ul>")
-        for num, problem, path, *label in pattern["problems"]:
-            prefix = f"{label[0]}: " if label else ""
-            main.append(f'<li>{prefix}<a href="https://leetcode.com/problems/{path}/description/">'
-                        f'{html.escape(problem)}</a> (#{num})</li>')
+        main.append("<p><b>NeetCode 150:</b></p><ul>")
+        main.extend(f"<li>{problem_link(p)}</li>" for p in pattern["neetcode"])
         main.append("</ul>")
+        if "also" in pattern:
+            main.append(f'<p><b>Also practice:</b> {", ".join(problem_link(p) for p in pattern["also"])}</p>')
         if pattern["templates"]:
             links = ", ".join(f'<a href="index.html#{i}">{html.escape(titles[i])}</a>' for i in pattern["templates"])
             main.append(f"<p><b>Template:</b> {links}</p>")
         main.append("</section>")
-    write_page("patterns.html", "15 LeetCode Patterns", "Learn the pattern, then practice it.",
+    write_page("patterns.html", "15 LeetCode Patterns", "Learn the pattern, then practice it with NeetCode 150 problems.",
                nav, main, PATTERNS_CREDIT)
 
 
@@ -137,7 +147,8 @@ CHEATSHEET_CREDIT = (
 PATTERNS_CREDIT = (
     'Short summary, in other words, of <a href="https://blog.algomaster.io/p/15-leetcode-patterns">'
     "LeetCode was HARD until I Learned these 15 Patterns</a> by Ashish Pratap Singh. "
-    "Read the original for the full explanations."
+    "Read the original for the full explanations. Exercises picked from the "
+    '<a href="https://neetcode.io/practice/practice/neetcode150">NeetCode 150</a>.'
 )
 
 
